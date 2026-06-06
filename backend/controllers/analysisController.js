@@ -23,6 +23,9 @@ function getDiseaseInfo(diseaseName) {
 exports.saveAnalysis = async (req, res) => {
   try {
     const { fieldId, imagePath, disease, confidence, severity, treatments, detection } = req.body;
+
+    console.log("SAVE ANALYSIS:", req.body);
+    
     const analysis = await prisma.imageAnalysis.create({
       data: {
         fieldId,
