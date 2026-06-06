@@ -3,4 +3,10 @@
 *.png
 *.gif
 *.webp
+<<<<<<< HEAD
 *.svg
+=======
+*.svg
+*.pkl
+*.h5
+>>>>>>> backup-local
