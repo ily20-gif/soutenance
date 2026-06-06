@@ -79,6 +79,12 @@ start "AGRISM AI - Disease" cmd /c "cd /d %~dp0ai-services && echo [AI-Disease] 
 REM Start AI - VGG16 Model (port 5002)
 start "AGRISM AI - VGG16" cmd /c "cd /d %~dp0ai-services && echo [AI-VGG16] Starting on port 5002... && python app_vgg.py"
 
+REM Start AI - Video Analysis (port 5100)
+start "AGRISM AI - Video Analysis" cmd /c "cd /d %~dp0ai-services && echo [AI-Video] Starting on port 5100... && python video_analysis.py"
+
+REM Start AI - YOLO Detection (port 5101)
+start "AGRISM AI - YOLO" cmd /c "cd /d %~dp0ai-services && echo [AI-YOLO] Starting on port 5101... && python yolo_service.py"
+
 REM Give AI services a moment to boot
 timeout /t 5 /nobreak >nul
 
@@ -94,6 +100,14 @@ echo   All services are starting up!
 echo.
 echo   AI Disease (CNN)     : http://localhost:5000 (38 classes)
 echo   AI Disease (VGG16)   : http://localhost:5002 (6 classes)
+echo   AI Video Analysis    : http://localhost:5100 (POST /analyze-video)
+echo   AI YOLO Detection    : http://localhost:5101 (POST /detect)
+echo.
+echo   --- Entraînement YOLO ---
+echo   1. Annoter: labelImg (ouvre dataset_drone/)
+echo   2. Augmenter: cd ai-services ^&^& python augment_dataset.py
+echo   3. Entraîner: cd ai-services ^&^& python train_yolo.py
+echo.
 echo   Backend API          : http://localhost:3000
 echo   Frontend             : http://localhost:5173
 echo   pgAdmin              : http://localhost:5050 (admin@agrism.com / admin)

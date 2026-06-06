@@ -1,0 +1,9 @@
+train: ./train
+val: ./val
+
+nc: 4
+names:
+  - malade
+  - sain
+  - sol_nu
+  - mauvaise_herbe

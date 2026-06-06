@@ -2,6 +2,8 @@ const express = require("express");
 const multer = require("multer");
 
 const { predictDisease, predictDiseaseVGG } = require("../controllers/predictController");
+const { analyzeVideo } = require("../controllers/videoAnalysisController");
+const { detectYolo } = require("../controllers/yoloController");
 
 
 const router = express.Router();
@@ -22,5 +24,16 @@ router.post(
   predictDiseaseVGG
 );
 
+router.post(
+  "/analyze-video",
+  upload.single("video"),
+  analyzeVideo
+);
+
+router.post(
+  "/detect-yolo",
+  upload.single("image"),
+  detectYolo
+);
 
 module.exports = router;
