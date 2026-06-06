@@ -150,6 +150,7 @@ exports.predictDisease = async (req, res) => {
   }
 };
 
+
 exports.predictDiseaseVGG = async (req, res) => {
   try {
     if (!req.file) {
@@ -251,3 +252,4 @@ exports.predictDiseaseVGG = async (req, res) => {
     res.status(500).json({ success: false, message: "Échec de la prédiction VGG" });
   }
 };
+

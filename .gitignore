@@ -1,3 +1,32 @@
+<<<<<<< HEAD
 node_modules
 # Keep environment variables out of version control
 .env
+=======
+# Node
+node_modules/
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# AI Models
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.onnx
+*.pkl
+*.joblib
+
+# Environment
+.env
+
+# Build
+dist/
+build/
+
+# Logs
+*.log
+>>>>>>> backup-local
