@@ -1,0 +1,1475 @@
+{
+  "Late Blight": {
+    "name": "Late Blight",
+    "nameFr": "Mildiou",
+    "description": "Maladie fongique causée par Phytophthora infestans, affectant principalement les tomates et pommes de terre. Elle se développe rapidement dans des conditions humides et fraîches.",
+    "symptoms": [
+      "Taches brunes ou noires sur les feuilles avec un bord vert pâle",
+      "Moisissure blanche sous les feuilles par temps humide",
+      "Taches brunes sur les tiges",
+      "Pourriture brune sur les fruits",
+      "Flétrissement rapide et mort de la plante"
+    ],
+    "causes": [
+      "Conditions humides et fraîches (15-20°C)",
+      "Irrigation par aspersion",
+      "Drainage insuffisant",
+      "Densité de plantation trop élevée",
+      "Rotation des cultures insuffisante"
+    ],
+    "treatments": [
+      {
+        "title": "Appliquer un fongicide à base de cuivre",
+        "description": "Utiliser un fongicide contenant du cuivre (bouillie bordelaise) ou du chlorothalonil tous les 7-10 jours. Appliquer de préférence après la pluie."
+      },
+      {
+        "title": "Retirer les parties infectées",
+        "description": "Enlever et détruire immédiatement les feuilles, tiges et fruits présentant des symptômes pour éviter la propagation."
+      },
+      {
+        "title": "Améliorer la circulation d'air",
+        "description": "Tailler les plants pour réduire la densité du feuillage. Espacer davantage les plants lors de la plantation."
+      },
+      {
+        "title": "Pratiquer la rotation des cultures",
+        "description": "Ne pas planter de solanacées (tomates, pommes de terre) au même endroit pendant au moins 3-4 ans."
+      }
+    ],
+    "prevention": [
+      "Utiliser des semences certifiées et résistantes",
+      "Éviter l'irrigation par aspersion",
+      "Assurer un bon drainage du sol",
+      "Pratiquer une rotation des cultures de 3-4 ans",
+      "Détruire les résidus de culture après récolte"
+    ],
+    "severity": "high",
+    "affectedCrops": [
+      "Tomato",
+      "Potato"
+    ],
+    "confidenceRange": [
+      82,
+      96
+    ],
+    "monitoringFrequency": "Every 2 days during humid weather",
+    "recovery": [
+      "Remove all infected plant debris after harvest",
+      "Solarize the soil for 4-6 weeks before next planting",
+      "Apply beneficial microorganisms to rebuild soil health",
+      "Monitor new growth closely for 2-3 weeks after treatment"
+    ]
+  },
+  "Powdery Mildew": {
+    "name": "Powdery Mildew",
+    "nameFr": "Oïdium",
+    "description": "Maladie fongique causée par des champignons de l'ordre des Erysiphales. Elle se manifeste par un feutrage blanc poudreux sur les feuilles et les tiges.",
+    "symptoms": [
+      "Apparition d'un feutrage blanc poudreux sur la face supérieure des feuilles",
+      "Déformation et jaunissement des feuilles",
+      "Croissance ralentie de la plante",
+      "Chute prématurée des feuilles",
+      "Fruits déformés ou tachés"
+    ],
+    "causes": [
+      "Humidité élevée sans pluie",
+      "Températures modérées (15-25°C)",
+      "Faible luminosité",
+      "Densité de plantation élevée",
+      "Excès d'azote dans le sol"
+    ],
+    "treatments": [
+      {
+        "title": "Appliquer un traitement au soufre",
+        "description": "Utiliser du soufre micronisé ou des fongicides spécifiques à l'oïdium (triazoles, strobilurines). Appliquer préventivement tous les 10-14 jours."
+      },
+      {
+        "title": "Tailler les zones touchées",
+        "description": "Supprimer les parties infectées dès l'apparition des premiers symptômes pour limiter la propagation."
+      },
+      {
+        "title": "Arroser au pied des plants",
+        "description": "Éviter l'humidité sur le feuillage. Arroser tôt le matin pour permettre au feuillage de sécher rapidement."
+      },
+      {
+        "title": "Utiliser des biofongicides",
+        "description": "Appliquer des produits à base de Bacillus subtilis ou de l'huile de neem comme alternative biologique."
+      }
+    ],
+    "prevention": [
+      "Planter des variétés résistantes",
+      "Assurer une bonne circulation d'air",
+      "Éviter les excès d'azote",
+      "Maintenir un espacement adéquat entre les plants",
+      "Appliquer des traitements préventifs au soufre"
+    ],
+    "severity": "medium",
+    "affectedCrops": [
+      "Tomato",
+      "Wheat",
+      "Grape",
+      "Cucumber"
+    ],
+    "confidenceRange": [
+      85,
+      96
+    ],
+    "monitoringFrequency": "Every 5-7 days",
+    "recovery": [
+      "Prune affected areas and improve air circulation",
+      "Apply potassium-rich fertilizer to strengthen new growth",
+      "Maintain consistent watering schedule at soil level",
+      "Introduce predatory fungi if recurrence is observed"
+    ]
+  },
+  "Rust": {
+    "name": "Rust",
+    "nameFr": "Rouille",
+    "description": "Maladie fongique causée par divers champignons de l'ordre des Pucciniales. Caractérisée par des pustules de couleur rouille sur les feuilles et tiges.",
+    "symptoms": [
+      "Pustules brun-rougeâtre sur la face inférieure des feuilles",
+      "Taches jaunes à orange sur la face supérieure",
+      "Défoliation prématurée",
+      "Tiges et feuilles déformées",
+      "Réduction du rendement"
+    ],
+    "causes": [
+      "Humidité élevée et rosée matinale",
+      "Températures modérées (15-25°C)",
+      "Densité de plantation excessive",
+      "Mauvaise circulation d'air",
+      "Présence de plantes hôtes sauvages"
+    ],
+    "treatments": [
+      {
+        "title": "Appliquer un fongicide systémique",
+        "description": "Utiliser des fongicides à base de triazole ou de strobilurine dès l'apparition des premiers symptômes. Renouveler tous les 10-14 jours."
+      },
+      {
+        "title": "Éliminer les débris végétaux",
+        "description": "Nettoyer soigneusement les résidus de culture qui peuvent héberger les spores de rouille pendant l'hiver."
+      },
+      {
+        "title": "Pratiquer la rotation des cultures",
+        "description": "Éviter de cultiver des plantes sensibles à la rouille au même endroit pendant 2-3 ans."
+      },
+      {
+        "title": "Planter des variétés résistantes",
+        "description": "Choisir des cultivars certifiés résistants aux races locales de rouille."
+      }
+    ],
+    "prevention": [
+      "Utiliser des variétés résistantes",
+      "Éviter les plantations denses",
+      "Éliminer les plantes hôtes alternatives",
+      "Pratiquer une rotation des cultures",
+      "Assurer un bon drainage"
+    ],
+    "severity": "high",
+    "affectedCrops": [
+      "Wheat",
+      "Corn",
+      "Grape"
+    ],
+    "confidenceRange": [
+      75,
+      92
+    ],
+    "monitoringFrequency": "Every 3-4 days during growing season",
+    "recovery": [
+      "Remove and burn all infected plant material",
+      "Apply balanced fertilizer to support healthy regrowth",
+      "Practice strict crop rotation for next 2-3 seasons",
+      "Monitor surrounding wild hosts for spore sources"
+    ]
+  },
+  "Alternaria": {
+    "name": "Alternaria",
+    "nameFr": "Alternariose",
+    "description": "Maladie fongique causée par les champignons du genre Alternaria. Elle provoque des taches foliaires et des nécroses sur divers légumes et fruits.",
+    "symptoms": [
+      "Taches brunes à noires avec des cercles concentriques sur les feuilles",
+      "Nécroses sur les fruits et légumes",
+      "Jaunissement et chute des feuilles",
+      "Lésions sur les tiges",
+      "Pourriture des fruits en conservation"
+    ],
+    "causes": [
+      "Températures chaudes (25-30°C)",
+      "Humidité élevée et pluies fréquentes",
+      "Blessures mécaniques sur les plantes",
+      "Plants stressés ou affaiblis",
+      "Accumulation de résidus de culture infectés"
+    ],
+    "treatments": [
+      {
+        "title": "Appliquer un fongicide à large spectre",
+        "description": "Utiliser des fongicides préventifs à base de chlorothalonil, mancozèbe ou triazoles. Appliquer tous les 7-10 jours par temps humide."
+      },
+      {
+        "title": "Retirer les feuilles infectées",
+        "description": "Éliminer rapidement les feuilles touchées pour limiter la propagation des spores aux autres parties de la plante."
+      },
+      {
+        "title": "Pratiquer une rotation des cultures",
+        "description": "Éviter de cultiver des plantes sensibles (solanacées, cucurbitacées) au même endroit pendant 3-4 ans."
+      },
+      {
+        "title": "Gérer l'irrigation",
+        "description": "Éviter l'irrigation par aspersion qui favorise la propagation. Privilégier le goutte-à-goutte."
+      }
+    ],
+    "prevention": [
+      "Utiliser des semences traitées et certifiées",
+      "Pratiquer la rotation des cultures",
+      "Éviter le stress hydrique des plants",
+      "Maintenir une bonne nutrition des plantes",
+      "Détruire les résidus de culture infectés"
+    ],
+    "severity": "medium",
+    "affectedCrops": [
+      "Tomato",
+      "Potato",
+      "Corn"
+    ],
+    "confidenceRange": [
+      78,
+      93
+    ],
+    "monitoringFrequency": "Every 5-7 days",
+    "recovery": [
+      "Remove crop debris immediately after harvest",
+      "Improve soil drainage in affected areas",
+      "Apply compost tea to boost beneficial soil microbes",
+      "Rotate with non-host crops for 3-4 years"
+    ]
+  },
+  "Botrytis": {
+    "name": "Botrytis",
+    "nameFr": "Botrytis (Pourriture grise)",
+    "description": "Maladie fongique causée par Botrytis cinerea, affectant une large gamme de plantes. Elle se développe dans des conditions fraîches et humides.",
+    "symptoms": [
+      "Moisissure grise caractéristique sur les tissus infectés",
+      "Taches aqueuses brunes sur les feuilles et fruits",
+      "Pourriture molle des fruits",
+      "Flétrissement des fleurs",
+      "Nécrose des tiges et branches"
+    ],
+    "causes": [
+      "Humidité élevée prolongée (>85%)",
+      "Températures fraîches (15-20°C)",
+      "Blessures sur les tissus végétaux",
+      "Fleurs sénescentes non retirées",
+      "Ventilation insuffisante"
+    ],
+    "treatments": [
+      {
+        "title": "Appliquer un fongicide anti-botrytis",
+        "description": "Utiliser des fongicides spécifiques (fenhexamid, iprodione, boscalid) en traitement préventif. Alterner les matières actives."
+      },
+      {
+        "title": "Améliorer l'aération",
+        "description": "Augmenter l'espacement entre les plants et tailler le feuillage pour réduire l'humidité ambiante."
+      },
+      {
+        "title": "Retirer les tissus infectés",
+        "description": "Éliminer rapidement les fleurs fanées, feuilles mortes et fruits infectés pour réduire les sources d'inoculum."
+      },
+      {
+        "title": "Contrôler l'humidité",
+        "description": "Maintenir une humidité relative basse par une ventilation adéquate, surtout dans les serres. Éviter l'arrosage en fin de journée."
+      }
+    ],
+    "prevention": [
+      "Maintenir une bonne ventilation",
+      "Éviter les blessures aux plantes",
+      "Retirer régulièrement les débris végétaux",
+      "Contrôler l'humidité ambiante",
+      "Utiliser des biofongicides préventifs"
+    ],
+    "severity": "high",
+    "affectedCrops": [
+      "Tomato",
+      "Grape",
+      "Strawberry"
+    ],
+    "confidenceRange": [
+      80,
+      94
+    ],
+    "monitoringFrequency": "Every 2-3 days in humid conditions",
+    "recovery": [
+      "Increase ventilation and reduce humidity levels",
+      "Remove all senescent tissue and infected plant parts",
+      "Apply calcium-based supplements to strengthen cell walls",
+      "Space plants further apart in next growing cycle"
+    ]
+  },
+  "Septoria Leaf Spot": {
+    "name": "Septoria Leaf Spot",
+    "nameFr": "Septoriose",
+    "description": "Maladie fongique causée par Septoria lycopersici, commune sur les tomates. Elle provoque des taches foliaires caractéristiques.",
+    "symptoms": [
+      "Petites taches circulaires brunes avec un centre gris",
+      "Points noirs (pycnides) au centre des taches",
+      "Jaunissement autour des taches",
+      "Chute des feuilles infectées",
+      "Affaiblissement général de la plante"
+    ],
+    "causes": [
+      "Humidité élevée et pluies fréquentes",
+      "Températures modérées (20-25°C)",
+      "Éclaboussures d'eau contaminée",
+      "Débris végétaux infectés dans le sol",
+      "Densité de plantation excessive"
+    ],
+    "treatments": [
+      {
+        "title": "Appliquer un fongicide",
+        "description": "Utiliser des fongicides à base de chlorothalonil, mancozèbe ou cuivre. Appliquer tous les 7-10 jours par temps humide."
+      },
+      {
+        "title": "Pailler le sol",
+        "description": "Appliquer un paillis organique autour des plants pour éviter les éclaboussures d'eau contaminée."
+      },
+      {
+        "title": "Tailler les branches basses",
+        "description": "Retirer les feuilles inférieures qui sont les premières infectées pour ralentir la progression."
+      },
+      {
+        "title": "Rotation des cultures",
+        "description": "Éviter de planter des tomates au même endroit pendant 3-4 ans."
+      }
+    ],
+    "prevention": [
+      "Utiliser des semences certifiées",
+      "Pratiquer la rotation des cultures",
+      "Pailler le sol",
+      "Éviter l'irrigation par aspersion",
+      "Espacer suffisamment les plants"
+    ],
+    "severity": "medium",
+    "affectedCrops": [
+      "Tomato"
+    ],
+    "confidenceRange": [
+      76,
+      91
+    ],
+    "monitoringFrequency": "Every 7 days",
+    "recovery": [
+      "Remove lower leaves and infected debris",
+      "Mulch around plants to prevent soil splash",
+      "Apply copper fungicide preventatively next season",
+      "Practice 3-year crop rotation with non-solanaceous crops"
+    ]
+  },
+  "Bacterial Wilt": {
+    "name": "Bacterial Wilt",
+    "nameFr": "Flétrissement bactérien",
+    "description": "Maladie bactérienne causée par Ralstonia solanacearum. Elle provoque un flétrissement rapide et irréversible des plantes.",
+    "symptoms": [
+      "Flétrissement soudain des feuilles par temps chaud",
+      "Brunissement des vaisseaux conducteurs",
+      "Écoulement d'un exsudat blanchâtre à la coupe",
+      "Jaunissement et nanisme",
+      "Mort rapide de la plante"
+    ],
+    "causes": [
+      "Températures élevées (25-35°C)",
+      "Humidité excessive du sol",
+      "Bactéries présentes dans le sol",
+      "Blessures aux racines",
+      "Eau d'irrigation contaminée"
+    ],
+    "treatments": [
+      {
+        "title": "Arracher et détruire les plants infectés",
+        "description": "Retirer immédiatement les plantes atteintes pour éviter la propagation aux plants sains."
+      },
+      {
+        "title": "Désinfecter le sol",
+        "description": "Appliquer un traitement de solarisation ou utiliser des biofongicides pour réduire la population bactérienne."
+      },
+      {
+        "title": "Pratiquer une longue rotation",
+        "description": "Éviter de cultiver des plantes sensibles pendant au moins 5-7 ans dans les zones infectées."
+      },
+      {
+        "title": "Utiliser des plants greffés",
+        "description": "Utiliser des porte-greffes résistants pour les cultures de tomates et d'aubergines."
+      }
+    ],
+    "prevention": [
+      "Utiliser des plants certifiés et résistants",
+      "Pratiquer une rotation longue",
+      "Éviter les blessures aux racines",
+      "Désinfecter les outils de jardinage",
+      "Assurer un bon drainage du sol"
+    ],
+    "severity": "critical",
+    "affectedCrops": [
+      "Tomato",
+      "Potato",
+      "Pepper"
+    ],
+    "confidenceRange": [
+      70,
+      88
+    ],
+    "monitoringFrequency": "Daily during active infection",
+    "recovery": [
+      "Remove and destroy all infected plants immediately",
+      "Solarize infested soil for 6-8 weeks",
+      "Use resistant rootstocks for future plantings",
+      "Avoid planting susceptible crops for 5-7 years"
+    ]
+  },
+  "Fusarium Wilt": {
+    "name": "Fusarium Wilt",
+    "nameFr": "Fusariose",
+    "description": "Maladie fongique causée par Fusarium oxysporum. Elle affecte le système vasculaire des plantes, provoquant un flétrissement progressif.",
+    "symptoms": [
+      "Jaunissement et flétrissement des feuilles inférieures",
+      "Brunissement des tissus vasculaires",
+      "Croissance ralentie",
+      "Nanisme et déformation",
+      "Mort progressive de la plante"
+    ],
+    "causes": [
+      "Températures chaudes du sol (25-30°C)",
+      "Présence du champignon dans le sol",
+      "Stress hydrique",
+      "Blessures aux racines",
+      "Sols acides"
+    ],
+    "treatments": [
+      {
+        "title": "Appliquer des fongicides biologiques",
+        "description": "Utiliser des produits à base de Trichoderma harzianum ou de Bacillus subtilis pour coloniser le sol."
+      },
+      {
+        "title": "Pratiquer la solarisation du sol",
+        "description": "Couvrir le sol avec un plastique transparent pendant 4-6 semaines en été pour tuer les pathogènes."
+      },
+      {
+        "title": "Utiliser des variétés résistantes",
+        "description": "Planter des cultivars certifiés résistants à la fusariose."
+      },
+      {
+        "title": "Amender le sol",
+        "description": "Ajouter de la matière organique et ajuster le pH du sol pour le rendre moins favorable au développement du champignon."
+      }
+    ],
+    "prevention": [
+      "Utiliser des variétés résistantes",
+      "Pratiquer la rotation des cultures",
+      "Éviter l'excès d'humidité",
+      "Désinfecter les outils",
+      "Maintenir un pH du sol neutre"
+    ],
+    "severity": "high",
+    "affectedCrops": [
+      "Tomato",
+      "Corn",
+      "Wheat"
+    ],
+    "confidenceRange": [
+      72,
+      89
+    ],
+    "monitoringFrequency": "Every 3-4 days",
+    "recovery": [
+      "Remove infected plants with root system intact",
+      "Solarize soil or apply biofumigation",
+      "Add organic matter to improve soil structure",
+      "Plant resistant varieties in subsequent seasons"
+    ]
+  },
+  "Downy Mildew": {
+    "name": "Downy Mildew",
+    "nameFr": "Mildiou duveteux",
+    "description": "Maladie fongique causée par divers champignons du groupe des Peronosporaceae. Elle se distingue par un duvet blanc violacé sous les feuilles.",
+    "symptoms": [
+      "Taches anguleuses jaunes à brunes sur les feuilles",
+      "Duvet blanc-violacé sous les feuilles par temps humide",
+      "Déformation des feuilles",
+      "Chute prématurée des feuilles",
+      "Mauvaise maturation des fruits"
+    ],
+    "causes": [
+      "Humidité très élevée (proche de 100%)",
+      "Températures modérées (15-22°C)",
+      "Rosée matinale prolongée",
+      "Ventilation insuffisante",
+      "Brouillard et pluies légères"
+    ],
+    "treatments": [
+      {
+        "title": "Appliquer un fongicide systémique",
+        "description": "Utiliser des fongicides à base de métalaxyl, fosétyl-Al ou diméthomorphe. Appliquer préventivement par temps favorable."
+      },
+      {
+        "title": "Améliorer la ventilation",
+        "description": "Espacer les plants et éliminer les mauvaises herbes pour favoriser la circulation d'air."
+      },
+      {
+        "title": "Éviter l'irrigation du feuillage",
+        "description": "Arroser au pied des plants, de préférence le matin pour que le feuillage sèche rapidement."
+      },
+      {
+        "title": "Retirer les feuilles infectées",
+        "description": "Supprimer et détruire les feuilles présentant des symptômes dès leur apparition."
+      }
+    ],
+    "prevention": [
+      "Planter des variétés résistantes",
+      "Assurer une bonne circulation d'air",
+      "Éviter l'irrigation du feuillage",
+      "Pratiquer la rotation des cultures",
+      "Utiliser des filets anti-insectes"
+    ],
+    "severity": "high",
+    "affectedCrops": [
+      "Grape",
+      "Cucumber",
+      "Onion"
+    ],
+    "confidenceRange": [
+      74,
+      90
+    ],
+    "monitoringFrequency": "Every 2-3 days during wet weather",
+    "recovery": [
+      "Improve air circulation by pruning and spacing",
+      "Switch to drip irrigation to keep foliage dry",
+      "Apply phosphonate-based products for systemic protection",
+      "Monitor weather forecasts and apply preventatives before rain"
+    ]
+  },
+  "Anthracnose": {
+    "name": "Anthracnose",
+    "nameFr": "Anthracnose",
+    "description": "Maladie fongique causée par des champignons du genre Colletotrichum. Elle provoque des lésions sur les feuilles, tiges et fruits.",
+    "symptoms": [
+      "Taches circulaires brunes à noires sur les feuilles",
+      "Lésions enfoncées sur les fruits",
+      "Chancre sur les tiges",
+      "Dessèchement des extrémités",
+      "Pourriture des fruits en conservation"
+    ],
+    "causes": [
+      "Températures chaudes (25-30°C)",
+      "Humidité élevée et pluies",
+      "Blessures sur les fruits",
+      "Débris végétaux infectés",
+      "Éclaboussures d'eau"
+    ],
+    "treatments": [
+      {
+        "title": "Appliquer un fongicide préventif",
+        "description": "Utiliser des fongicides à base de chlorothalonil, mancozèbe ou strobilurines. Appliquer tous les 7-10 jours."
+      },
+      {
+        "title": "Retirer les parties infectées",
+        "description": "Tailler et détruire les branches, feuilles et fruits atteints pour limiter la propagation."
+      },
+      {
+        "title": "Pratiquer la rotation des cultures",
+        "description": "Éviter de cultiver des plantes sensibles au même endroit pendant 3-4 ans."
+      },
+      {
+        "title": "Améliorer le drainage",
+        "description": "Assurer un bon drainage du sol et éviter l'accumulation d'eau autour des racines."
+      }
+    ],
+    "prevention": [
+      "Utiliser des semences certifiées",
+      "Pratiquer la rotation des cultures",
+      "Éviter les blessures aux fruits",
+      "Assurer un bon drainage",
+      "Pailler le sol"
+    ],
+    "severity": "medium",
+    "affectedCrops": [
+      "Tomato",
+      "Corn",
+      "Grape"
+    ],
+    "confidenceRange": [
+      77,
+      91
+    ],
+    "monitoringFrequency": "Every 5-7 days",
+    "recovery": [
+      "Prune out infected branches and dispose properly",
+      "Apply copper fungicide during dormancy",
+      "Improve drainage in waterlogged areas",
+      "Use disease-free seeds and resistant varieties"
+    ]
+  },
+  "Leaf Curl Virus": {
+    "name": "Leaf Curl Virus",
+    "nameFr": "Virus de l'enroulement des feuilles",
+    "description": "Maladie virale transmise par les aleurodes (Bemisia tabaci). Elle provoque l'enroulement et le jaunissement des feuilles.",
+    "symptoms": [
+      "Enroulement vers le haut des feuilles",
+      "Jaunissement et marbrure des feuilles",
+      "Réduction de la taille des feuilles",
+      "Rabougrissement de la plante",
+      "Fruits petits et déformés"
+    ],
+    "causes": [
+      "Infection par des aleurodes (mouches blanches)",
+      "Températures élevées (>30°C)",
+      "Plantes hôtes adjacentes infectées",
+      "Stress hydrique",
+      "Faible diversité végétale"
+    ],
+    "treatments": [
+      {
+        "title": "Contrôler les aleurodes",
+        "description": "Utiliser des insecticides spécifiques ou des auxiliaires (Encarsia formosa) pour contrôler la population d'aleurodes."
+      },
+      {
+        "title": "Installer des pièges jaunes",
+        "description": "Placer des pièges collants jaunes autour des cultures pour capturer les aleurodes adultes."
+      },
+      {
+        "title": "Retirer les plants infectés",
+        "description": "Arracher et détruire immédiatement les plantes présentant des symptômes viraux."
+      },
+      {
+        "title": "Utiliser des filets anti-insectes",
+        "description": "Protéger les jeunes plants avec des filets anti-insectes pour empêcher l'accès des aleurodes."
+      }
+    ],
+    "prevention": [
+      "Utiliser des variétés résistantes",
+      "Installer des filets de protection",
+      "Contrôler les populations d'aleurodes",
+      "Éliminer les plantes hôtes alternatives",
+      "Planter des barrières végétales"
+    ],
+    "severity": "critical",
+    "affectedCrops": [
+      "Tomato",
+      "Pepper"
+    ],
+    "confidenceRange": [
+      68,
+      85
+    ],
+    "monitoringFrequency": "Weekly throughout growing season",
+    "recovery": [
+      "Remove and destroy all infected plants",
+      "Control whitefly populations with insecticides or biological controls",
+      "Use reflective mulches to repel insect vectors",
+      "Plant barrier crops like corn or sorghum around susceptible crops"
+    ]
+  },
+  "Early Blight": {
+    "name": "Early Blight",
+    "nameFr": "Alternariose précoce",
+    "description": "Maladie fongique causée par Alternaria solani. Elle attaque les feuilles, tiges et fruits des solanacées.",
+    "symptoms": [
+      "Taches brunes avec des cercles concentriques sur les feuilles inférieures",
+      "Jaunissement autour des taches",
+      "Défoliation progressive",
+      "Lésions sur les tiges",
+      "Taches sur les fruits près du calice"
+    ],
+    "causes": [
+      "Températures chaudes (24-30°C)",
+      "Humidité élevée et rosée",
+      "Déficit en potassium",
+      "Plants stressés ou âgés",
+      "Spores présentes dans les débris végétaux"
+    ],
+    "treatments": [
+      {
+        "title": "Appliquer un fongicide préventif",
+        "description": "Utiliser du chlorothalonil, mancozèbe ou des triazoles. Commencer les traitements dès l'apparition des premiers symptômes."
+      },
+      {
+        "title": "Pailler le sol",
+        "description": "Appliquer un paillis organique ou plastique pour réduire les éclaboussures de spores."
+      },
+      {
+        "title": "Fertiliser équilibré",
+        "description": "Maintenir une nutrition équilibrée, particulièrement en potassium, pour renforcer la résistance des plants."
+      },
+      {
+        "title": "Rotation des cultures",
+        "description": "Pratiquer une rotation de 3-4 ans avec des cultures non-solanacées."
+      }
+    ],
+    "prevention": [
+      "Utiliser des semences certifiées",
+      "Pratiquer la rotation des cultures",
+      "Maintenir une fertilisation équilibrée",
+      "Pailler le sol",
+      "Éviter l'irrigation par aspersion"
+    ],
+    "severity": "medium",
+    "affectedCrops": [
+      "Tomato",
+      "Potato"
+    ],
+    "confidenceRange": [
+      79,
+      93
+    ],
+    "monitoringFrequency": "Every 5-7 days",
+    "recovery": [
+      "Remove infected lower leaves promptly",
+      "Apply potassium-rich fertilizer to strengthen plants",
+      "Mulch to prevent soil-borne spore splash",
+      "Rotate with non-solanaceous crops for 3-4 years"
+    ]
+  },
+  "Mosaic Virus": {
+    "name": "Mosaic Virus",
+    "nameFr": "Virus de la mosaïque",
+    "description": "Maladie virale causée par plusieurs virus dont le Tobacco Mosaic Virus (TMV). Elle se caractérise par un motif de mosaïque sur les feuilles.",
+    "symptoms": [
+      "Motif de mosaïque vert clair et foncé sur les feuilles",
+      "Déformation et boursouflure des feuilles",
+      "Nanisme de la plante",
+      "Fruits tachés et déformés",
+      "Réduction significative du rendement"
+    ],
+    "causes": [
+      "Transmission mécanique par les outils",
+      "Pucerons vecteurs",
+      "Semences infectées",
+      "Contacts entre plants",
+      "Mauvaises herbes hôtes"
+    ],
+    "treatments": [
+      {
+        "title": "Arracher les plants infectés",
+        "description": "Retirer et détruire immédiatement les plantes présentant des symptômes pour éviter la propagation."
+      },
+      {
+        "title": "Désinfecter les outils",
+        "description": "Nettoyer et désinfecter régulièrement les outils de taille et les mains avec une solution d'eau de javel diluée."
+      },
+      {
+        "title": "Contrôler les pucerons",
+        "description": "Utiliser des insecticides ou des auxiliaires (coccinelles, chrysopes) pour contrôler les populations de pucerons."
+      },
+      {
+        "title": "Utiliser des plants résistants",
+        "description": "Planter des variétés certifiées résistantes aux virus de la mosaïque."
+      }
+    ],
+    "prevention": [
+      "Utiliser des semences et plants certifiés",
+      "Désinfecter régulièrement les outils",
+      "Contrôler les insectes vecteurs",
+      "Éliminer les mauvaises herbes",
+      "Porter des gants lors des manipulations"
+    ],
+    "severity": "high",
+    "affectedCrops": [
+      "Tomato",
+      "Pepper",
+      "Cucumber"
+    ],
+    "confidenceRange": [
+      72,
+      88
+    ],
+    "monitoringFrequency": "Weekly",
+    "recovery": [
+      "Remove and destroy infected plants immediately",
+      "Disinfect all tools and equipment after handling",
+      "Control aphid populations to prevent spread",
+      "Plant certified virus-free seeds next season"
+    ]
+  },
+  "Bacterial Spot": {
+    "name": "Bacterial Spot",
+    "nameFr": "Tache bactérienne",
+    "description": "Maladie bactérienne causée par Xanthomonas campestris. Elle provoque des taches sur les feuilles et les fruits.",
+    "symptoms": [
+      "Petites taches brunes imbibées d'eau sur les feuilles",
+      "Taches brunes surélevées sur les fruits",
+      "Jaunissement et chute des feuilles",
+      "Lésions sur les tiges",
+      "Déformation des fruits"
+    ],
+    "causes": [
+      "Températures chaudes et humides",
+      "Éclaboussures d'eau contaminée",
+      "Blessures sur les tissus",
+      "Semences infectées",
+      "Vent fort transportant les bactéries"
+    ],
+    "treatments": [
+      {
+        "title": "Appliquer des bactéricides",
+        "description": "Utiliser des produits à base de cuivre (hydroxyde de cuivre, oxychlorure de cuivre) tous les 7 jours."
+      },
+      {
+        "title": "Éviter l'irrigation par aspersion",
+        "description": "Arroser au pied des plants pour éviter les éclaboussures qui propagent les bactéries."
+      },
+      {
+        "title": "Retirer les parties infectées",
+        "description": "Tailler et détruire les feuilles et fruits présentant des symptômes."
+      },
+      {
+        "title": "Rotation des cultures",
+        "description": "Pratiquer une rotation de 3-4 ans avec des cultures non-sensibles."
+      }
+    ],
+    "prevention": [
+      "Utiliser des semences certifiées sans bactéries",
+      "Pratiquer la rotation des cultures",
+      "Éviter de travailler dans les cultures mouillées",
+      "Désinfecter les outils régulièrement",
+      "Utiliser des variétés résistantes"
+    ],
+    "severity": "medium",
+    "affectedCrops": [
+      "Tomato",
+      "Pepper"
+    ],
+    "confidenceRange": [
+      73,
+      89
+    ],
+    "monitoringFrequency": "Every 5-7 days",
+    "recovery": [
+      "Remove symptomatic leaves and fruits",
+      "Apply copper-based bactericides weekly",
+      "Avoid working in wet fields to prevent spread",
+      "Use pathogen-free seeds and resistant varieties"
+    ]
+  },
+  "Apple___Apple_scab": {
+    "name": "Apple Scab",
+    "nameFr": "Tavelure du pommier",
+    "description": "Maladie fongique causée par Venturia inaequalis, affectant les pommiers. Se manifeste par des taches vert olive puis brunes sur les feuilles et fruits.",
+    "symptoms": ["Taches vert olive sur les feuilles", "Taches brunes et liégeuses sur les fruits", "Déformation des fruits", "Chute prématurée des feuilles"],
+    "causes": ["Climat humide et frais au printemps", "Manque de circulation d'air", "Sensibilité variétale"],
+    "treatments": [
+      {"title": "Appliquer un fongicide cuivre", "description": "Pulvériser un fongicide à base de cuivre au débourrement et après la floraison"},
+      {"title": "Tailler pour aérer", "description": "Tailler les arbres pour améliorer la circulation d'air et la pénétration de la lumière"},
+      {"title": "Ramasser les feuilles mortes", "description": "Ramasser et détruire les feuilles mortes en automne pour réduire l'inoculum"},
+      {"title": "Paillage au sol", "description": "Appliquer un paillis autour des arbres pour éviter les projections de spores"}
+    ],
+    "prevention": ["Planter des variétés résistantes", "Application préventive de bouillie bordelaise au printemps", "Éviter l'irrigation par aspersion", "Maintenir une bonne aération de la frondaison"],
+    "severity": "medium",
+    "affectedCrops": ["Apple"],
+    "monitoringFrequency": "Every 7 days",
+    "confidenceRange": [70, 95]
+  },
+  "Apple___Black_rot": {
+    "name": "Apple Black Rot",
+    "nameFr": "Pourriture noire du pommier",
+    "description": "Maladie fongique causée par Botryosphaeria obtusa, provoquant des taches foliaires, la pourriture des fruits et le chancre des branches.",
+    "symptoms": ["Taches pourpres sur les feuilles", "Pourriture noire des fruits", "Chancres sur les branches", "Dessèchement des rameaux"],
+    "causes": ["Blessures sur l'arbre", "Conditions humides prolongées", "Mauvaises pratiques de taille"],
+    "treatments": [
+      {"title": "Éliminer les parties infectées", "description": "Couper et détruire les branches chancreuses et les fruits momifiés"},
+      {"title": "Appliquer un fongicide", "description": "Pulvériser un fongicide à large spectre contenant du captane ou du soufre"},
+      {"title": "Désinfecter les outils", "description": "Désinfecter les outils de taille entre chaque arbre avec de l'eau de Javel diluée"},
+      {"title": "Fertilisation équilibrée", "description": "Appliquer un engrais équilibré pour renforcer la vigueur de l'arbre"}
+    ],
+    "prevention": ["Tailler en période sèche", "Éviter les blessures mécaniques", "Appliquer un enduit cicatrisant sur les coupes", "Ramasser les fruits tombés"],
+    "severity": "high",
+    "affectedCrops": ["Apple"],
+    "monitoringFrequency": "Every 5 days",
+    "confidenceRange": [70, 95]
+  },
+  "Apple___Cedar_apple_rust": {
+    "name": "Cedar Apple Rust",
+    "nameFr": "Rouille du pommier",
+    "description": "Maladie fongique causée par Gymnosporangium juniperi-virginianae, nécessitant deux hôtes (genévrier et pommier).",
+    "symptoms": ["Taches orange vif sur les feuilles", "Excroissances sur la face inférieure des feuilles", "Chute prématurée des feuilles", "Lésions sur les fruits"],
+    "causes": ["Présence de genévriers à proximité", "Printemps humide et doux", "Sensibilité variétale"],
+    "treatments": [
+      {"title": "Appliquer un fongicide systémique", "description": "Pulvériser un fongicide à base de myclobutanil ou de mancozèbe au printemps"},
+      {"title": "Éliminer les genévriers hôtes", "description": "Retirer les genévriers porteurs de galles dans un rayon de 3 km si possible"},
+      {"title": "Tailler les galles", "description": "Couper et détruire les galles sur les genévriers avant la libération des spores"},
+      {"title": "Traitements préventifs", "description": "Appliquer des traitements préventifs de la floraison à la fin de l'été"}
+    ],
+    "prevention": ["Planter des variétés résistantes", "Éviter de planter des pommiers près des genévriers", "Maintenir une bonne circulation d'air"],
+    "severity": "medium",
+    "affectedCrops": ["Apple"],
+    "monitoringFrequency": "Every 7 days",
+    "confidenceRange": [65, 90]
+  },
+  "Apple___healthy": {
+    "name": "Healthy Apple",
+    "nameFr": "Pommier sain",
+    "description": "Aucune maladie détectée. Le pommier est en bonne santé.",
+    "symptoms": [],
+    "causes": [],
+    "treatments": [{"title": "Continuer les soins standards", "description": "Maintenir l'arrosage et la fertilisation réguliers"}],
+    "prevention": ["Continuer la surveillance régulière", "Maintenir les bonnes pratiques culturales"],
+    "severity": "none",
+    "affectedCrops": ["Apple"],
+    "monitoringFrequency": "Every 14 days",
+    "confidenceRange": [85, 99]
+  },
+  "Blueberry___healthy": {
+    "name": "Healthy Blueberry",
+    "nameFr": "Myrtillier sain",
+    "description": "Aucune maladie détectée. Le myrtillier est en bonne santé.",
+    "symptoms": [],
+    "causes": [],
+    "treatments": [{"title": "Continuer les soins standards", "description": "Maintenir un sol acide et une irrigation régulière"}],
+    "prevention": ["Maintenir le pH du sol entre 4.5 et 5.5", "Surveiller l'apparition de parasites"],
+    "severity": "none",
+    "affectedCrops": ["Blueberry"],
+    "monitoringFrequency": "Every 14 days",
+    "confidenceRange": [85, 99]
+  },
+  "Cherry_(including_sour)___Powdery_mildew": {
+    "name": "Cherry Powdery Mildew",
+    "nameFr": "Blanc du cerisier",
+    "description": "Maladie fongique causée par Podosphaera clandestina, formant un feutrage blanc sur les feuilles et les fruits.",
+    "symptoms": ["Feutrage blanc poudreux sur les feuilles", "Déformation des jeunes pousses", "Fruits marqués et déformés", "Chute prématurée des feuilles"],
+    "causes": ["Humidité élevée", "Températures modérées (15-25°C)", "Densité de plantation trop élevée"],
+    "treatments": [
+      {"title": "Appliquer un fongicide soufré", "description": "Pulvériser du soufre mouillable tous les 7-10 jours dès les premiers symptômes"},
+      {"title": "Tailler pour aérer", "description": "Éclaircir la ramure pour améliorer la circulation d'air"},
+      {"title": "Éviter l'irrigation par aspersion", "description": "Utiliser l'irrigation goutte-à-goutte pour éviter de mouiller le feuillage"},
+      {"title": "Appliquer des biofongicides", "description": "Utiliser des produits à base de Bacillus subtilis ou d'huile de neem"}
+    ],
+    "prevention": ["Planter des variétés résistantes", "Espacement suffisant entre les arbres", "Taille régulière pour aérer"],
+    "severity": "medium",
+    "affectedCrops": ["Cherry"],
+    "monitoringFrequency": "Every 7 days",
+    "confidenceRange": [70, 95]
+  },
+  "Cherry_(including_sour)___healthy": {
+    "name": "Healthy Cherry",
+    "nameFr": "Cerisier sain",
+    "description": "Aucune maladie détectée. Le cerisier est en bonne santé.",
+    "symptoms": [],
+    "causes": [],
+    "treatments": [{"title": "Continuer les soins standards", "description": "Maintenir l'arrosage et la fertilisation réguliers"}],
+    "prevention": ["Surveiller l'apparition de parasites", "Maintenir les bonnes pratiques culturales"],
+    "severity": "none",
+    "affectedCrops": ["Cherry"],
+    "monitoringFrequency": "Every 14 days",
+    "confidenceRange": [85, 99]
+  },
+  "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+    "name": "Corn Gray Leaf Spot",
+    "nameFr": "Tache grise du maïs",
+    "description": "Maladie fongique causée par Cercospora zeae-maydis, formant des lésions rectangulaires grises sur les feuilles de maïs.",
+    "symptoms": ["Lésions rectangulaires gris-brun sur les feuilles", "Nécrose progressive des feuilles", "Réduction du rendement", "Séchage prématuré des plants"],
+    "causes": ["Humidité élevée et température modérée", "Monoculture du maïs", "Résidus de culture infectés"],
+    "treatments": [
+      {"title": "Appliquer un fongicide", "description": "Pulvériser un fongicide à base de strobilurine ou de triazole dès l'apparition des symptômes"},
+      {"title": "Rotation des cultures", "description": "Pratiquer une rotation avec des légumineuses ou céréales d'hiver"},
+      {"title": "Labourer les résidus", "description": "Enfouir les résidus de culture après la récolte pour réduire l'inoculum"},
+      {"title": "Utiliser des semences traitées", "description": "Utiliser des semences enrobées de fongicide"}
+    ],
+    "prevention": ["Planter des variétés résistantes", "Rotation des cultures sur 2-3 ans", "Éviter les semis denses"],
+    "severity": "high",
+    "affectedCrops": ["Corn", "Maize"],
+    "monitoringFrequency": "Every 5 days",
+    "confidenceRange": [70, 95]
+  },
+  "Corn_(maize)___Common_rust_": {
+    "name": "Corn Common Rust",
+    "nameFr": "Rouille commune du maïs",
+    "description": "Maladie fongique causée par Puccinia sorghi, caractérisée par des pustules brun-rouge sur les feuilles.",
+    "symptoms": ["Pustules brun-rouge ovales sur les feuilles", "Poudre orange libérée par les pustules", "Jaunissement du feuillage", "Réduction de la photosynthèse"],
+    "causes": ["Températures douces (16-23°C)", "Humidité élevée", "Présence d'oxyalis (hôte alternatif)"],
+    "treatments": [
+      {"title": "Appliquer un fongicide foliaire", "description": "Pulvériser un fongicide à base de triazole ou de strobilurine"},
+      {"title": "Éliminer les plants infectés", "description": "Arracher et détruire les plants les plus infectés pour limiter la propagation"},
+      {"title": "Fertilisation azotée équilibrée", "description": "Éviter les excès d'azote qui favorisent la maladie"},
+      {"title": "Traitement préventif", "description": "Appliquer un traitement préventif au stade 6-8 feuilles en conditions favorables"}
+    ],
+    "prevention": ["Planter des hybrides résistants", "Éviter les semis tardifs", "Rotation des cultures"],
+    "severity": "medium",
+    "affectedCrops": ["Corn", "Maize"],
+    "monitoringFrequency": "Every 7 days",
+    "confidenceRange": [70, 95]
+  },
+  "Corn_(maize)___Northern_Leaf_Blight": {
+    "name": "Corn Northern Leaf Blight",
+    "nameFr": "Helminthosporiose du maïs",
+    "description": "Maladie fongique causée par Exserohilum turcicum, provoquant de longues lésions ovales sur les feuilles.",
+    "symptoms": ["Lésions longues et ovales gris-vert", "Bords brun foncé des lésions", "Dessèchement des feuilles", "Réduction du rendement"],
+    "causes": ["Temps humide et frais", "Résidus de culture infectés", "Monoculture"],
+    "treatments": [
+      {"title": "Appliquer un fongicide", "description": "Pulvériser un fongicide à base de propiconazole ou de tébuconazole"},
+      {"title": "Rotation culturale", "description": "Alterner avec des cultures non-hôtes comme le soja ou le blé"},
+      {"title": "Labour d'enfouissement", "description": "Enfouir profondément les résidus de culture après la récolte"},
+      {"title": "Traitement des semences", "description": "Utiliser des semences traitées avec un fongicide systémique"}
+    ],
+    "prevention": ["Planter des hybrides résistants", "Rotation des cultures", "Éviter les densités de semis trop élevées"],
+    "severity": "high",
+    "affectedCrops": ["Corn", "Maize"],
+    "monitoringFrequency": "Every 5 days",
+    "confidenceRange": [70, 95]
+  },
+  "Corn_(maize)___healthy": {
+    "name": "Healthy Corn",
+    "nameFr": "Maïs sain",
+    "description": "Aucune maladie détectée. Le maïs est en bonne santé.",
+    "symptoms": [],
+    "causes": [],
+    "treatments": [{"title": "Continuer les soins standards", "description": "Maintenir la fertilisation et l'irrigation régulières"}],
+    "prevention": ["Surveiller régulièrement les champs", "Maintenir la rotation des cultures"],
+    "severity": "none",
+    "affectedCrops": ["Corn", "Maize"],
+    "monitoringFrequency": "Every 14 days",
+    "confidenceRange": [85, 99]
+  },
+  "Grape___Black_rot": {
+    "name": "Grape Black Rot",
+    "nameFr": "Black Rot de la vigne",
+    "description": "Maladie fongique causée par Guignardia bidwellii, attaquant feuilles, tiges et baies de raisin.",
+    "symptoms": ["Taches brunes circulaires sur les feuilles", "Points noirs (pycnides) dans les taches", "Baies qui se momifient", "Chancres sur les rameaux"],
+    "causes": ["Climat chaud et humide", "Faible circulation d'air dans la vigne", "Présence de fruits momifiés de l'année précédente"],
+    "treatments": [
+      {"title": "Appliquer un fongicide protectant", "description": "Pulvériser du mancozèbe ou du captane tous les 10 jours"},
+      {"title": "Retirer les grappes infectées", "description": "Enlever et détruire les grappes et feuilles présentant des symptômes"},
+      {"title": "Maintenir une bonne aération", "description": "Effeuiller la zone des grappes pour améliorer la circulation d'air"},
+      {"title": "Traitement post-récolte", "description": "Appliquer un traitement au cuivre après la taille d'hiver"}
+    ],
+    "prevention": ["Tailler pour aérer la vigne", "Éviter l'irrigation par aspersion", "Ramasser et détruire les baies momifiées"],
+    "severity": "high",
+    "affectedCrops": ["Grape"],
+    "monitoringFrequency": "Every 5 days",
+    "confidenceRange": [70, 95]
+  },
+  "Grape___Esca_(Black_Measles)": {
+    "name": "Grape Esca",
+    "nameFr": "Esca de la vigne (Maladie du bois noir)",
+    "description": "Maladie complexe du bois causée par plusieurs champignons (Phaeomoniella, Phaeoacremonium, Fomitiporia).",
+    "symptoms": ["Taches foliaires entre les nervures", "Baies avec points violets (rougeole)", "Bois nécrosé en coupe", "Dépérissement lent de la souche"],
+    "causes": ["Blessures de taille non protégées", "Âge avancé de la vigne", "Stress hydrique"],
+    "treatments": [
+      {"title": "Curer les chancres", "description": "Curer les parties de bois nécrosé et appliquer un mastic cicatrisant"},
+      {"title": "Retirer les ceps morts", "description": "Arracher et remplacer les ceps morts ou fortement dépérissants"},
+      {"title": "Protéger les plaies de taille", "description": "Appliquer un mastic fongicide sur toutes les plaies de taille"},
+      {"title": "Améliorer le drainage", "description": "Améliorer le drainage du sol pour éviter l'asphyxie racinaire"}
+    ],
+    "prevention": ["Protéger les plaies de taille", "Éviter les tailles traumatiques", "Maintenir une bonne vigueur des souches", "Arracher les souches contaminées"],
+    "severity": "high",
+    "affectedCrops": ["Grape"],
+    "monitoringFrequency": "Every 5 days",
+    "confidenceRange": [65, 90]
+  },
+  "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": {
+    "name": "Grape Isariopsis Leaf Spot",
+    "nameFr": "Tache foliaire de la vigne",
+    "description": "Maladie fongique causée par Pseudocercospora vitis, provoquant des taches nécrotiques sur les feuilles.",
+    "symptoms": ["Taches anguleuses brun foncé sur les feuilles", "Nécrose du limbe foliaire", "Défoliation prématurée"],
+    "causes": ["Temps chaud et humide", "Faible circulation d'air", "Sensibilité variétale"],
+    "treatments": [
+      {"title": "Appliquer un fongicide foliaire", "description": "Pulvériser un fongicide à base de cuivre ou de mancozèbe"},
+      {"title": "Effeuiller", "description": "Effeuiller la zone des grappes pour améliorer l'aération"},
+      {"title": "Éviter l'irrigation par aspersion", "description": "Utiliser l'irrigation goutte-à-goutte"},
+      {"title": "Fertilisation potassique", "description": "Apporter du potassium pour renforcer la résistance des feuilles"}
+    ],
+    "prevention": ["Maintenir une bonne aération du feuillage", "Éviter les excès d'azote", "Surveiller régulièrement"],
+    "severity": "medium",
+    "affectedCrops": ["Grape"],
+    "monitoringFrequency": "Every 7 days",
+    "confidenceRange": [65, 90]
+  },
+  "Grape___healthy": {
+    "name": "Healthy Grape",
+    "nameFr": "Vigne saine",
+    "description": "Aucune maladie détectée. La vigne est en bonne santé.",
+    "symptoms": [],
+    "causes": [],
+    "treatments": [{"title": "Continuer les soins standards", "description": "Maintenir la taille et les traitements préventifs habituels"}],
+    "prevention": ["Surveiller régulièrement", "Maintenir les traitements préventifs"],
+    "severity": "none",
+    "affectedCrops": ["Grape"],
+    "monitoringFrequency": "Every 14 days",
+    "confidenceRange": [85, 99]
+  },
+  "Orange___Haunglongbing_(Citrus_greening)": {
+    "name": "Citrus Greening (HLB)",
+    "nameFr": "Huanglongbing des agrumes",
+    "description": "Maladie bactérienne mortelle causée par Candidatus Liberibacter, transmise par le psylle asiatique. Hautement contagieuse.",
+    "symptoms": ["Marbrure jaune asymétrique des feuilles", "Fruits petits, verts et déformés", "Chute prématurée des fruits", "Dépérissement général de l'arbre"],
+    "causes": ["Piqûres du psylle asiatique des agrumes", "Plants infectés", "Absence de traitement curatif"],
+    "treatments": [
+      {"title": "Contrôle du psylle vecteur", "description": "Appliquer des insecticides systémiques contre le psylle asiatique des agrumes"},
+      {"title": "Apporter une nutrition renforcée", "description": "Fertilisation foliaire intensive pour maintenir l'arbre en vie"},
+      {"title": "Éliminer les arbres infectés", "description": "Arracher et détruire les arbres fortement infectés pour limiter la propagation"},
+      {"title": "Utiliser des plants certifiés", "description": "Planter uniquement des plants certifiés exempts de HLB"}
+    ],
+    "prevention": ["Utiliser des plants certifiés", "Contrôle chimique du psylle", "Barrières physiques (filets)", "Déclaration obligatoire aux autorités"],
+    "severity": "critical",
+    "affectedCrops": ["Orange", "Citrus"],
+    "monitoringFrequency": "Every 3 days",
+    "confidenceRange": [80, 99]
+  },
+  "Peach___Bacterial_spot": {
+    "name": "Peach Bacterial Spot",
+    "nameFr": "Tache bactérienne du pêcher",
+    "description": "Maladie bactérienne causée par Xanthomonas arboricola pv. pruni, affectant feuilles, fruits et rameaux.",
+    "symptoms": ["Taches anguleuses violacées sur les feuilles", "Tâches brunes déprimées sur les fruits", "Chancres sur les rameaux", "Trous dans les feuilles (criblure)"],
+    "causes": ["Temps chaud et humide", "Vent portant la bactérie", "Blessures sur l'arbre"],
+    "treatments": [
+      {"title": "Appliquer un bactéricide cuivrique", "description": "Pulvériser un produit à base de cuivre à la chute des feuilles et au débourrement"},
+      {"title": "Tailler les parties atteintes", "description": "Couper les rameaux chancreux 15-20 cm sous la zone infectée"},
+      {"title": "Désinfecter les outils", "description": "Désinfecter les outils de taille avec de l'alcool entre chaque arbre"},
+      {"title": "Éviter l'irrigation par aspersion", "description": "Utiliser l'irrigation localisée pour éviter de disperser la bactérie"}
+    ],
+    "prevention": ["Planter des variétés résistantes", "Éviter la taille en période humide", "Brasser le moins possible le feuillage"],
+    "severity": "high",
+    "affectedCrops": ["Peach"],
+    "monitoringFrequency": "Every 5 days",
+    "confidenceRange": [70, 95]
+  },
+  "Peach___healthy": {
+    "name": "Healthy Peach",
+    "nameFr": "Pêcher sain",
+    "description": "Aucune maladie détectée. Le pêcher est en bonne santé.",
+    "symptoms": [],
+    "causes": [],
+    "treatments": [{"title": "Continuer les soins standards", "description": "Maintenir l'arrosage et la taille réguliers"}],
+    "prevention": ["Surveiller les parasites", "Maintenir les traitements préventifs"],
+    "severity": "none",
+    "affectedCrops": ["Peach"],
+    "monitoringFrequency": "Every 14 days",
+    "confidenceRange": [85, 99]
+  },
+  "Pepper,_bell___Bacterial_spot": {
+    "name": "Pepper Bacterial Spot",
+    "nameFr": "Tache bactérienne du poivron",
+    "description": "Maladie bactérienne causée par Xanthomonas campestris pv. vesicatoria, affectant poivrons et piments.",
+    "symptoms": ["Taches brunes irrégulières sur les feuilles", "Taches surélevées sur les fruits", "Jaunissement autour des lésions", "Chute des feuilles"],
+    "causes": ["Semences infectées", "Eau de pluie ou d'irrigation dispersant la bactérie", "Blessures lors de la manipulation"],
+    "treatments": [
+      {"title": "Appliquer un bactéricide", "description": "Pulvériser un produit à base de cuivre toutes les 2 semaines"},
+      {"title": "Retirer les plants infectés", "description": "Enlever et détruire les plants fortement atteints"},
+      {"title": "Rotation des cultures", "description": "Ne pas planter de solanacées au même endroit pendant 3 ans"},
+      {"title": "Pailler le sol", "description": "Appliquer un paillis pour éviter les projections d'eau contaminée"}
+    ],
+    "prevention": ["Utiliser des semences certifiées", "Désinfecter les semences à l'eau chaude", "Éviter l'irrigation par aspersion"],
+    "severity": "high",
+    "affectedCrops": ["Pepper", "Bell pepper"],
+    "monitoringFrequency": "Every 5 days",
+    "confidenceRange": [70, 95]
+  },
+  "Pepper,_bell___healthy": {
+    "name": "Healthy Pepper",
+    "nameFr": "Poivron sain",
+    "description": "Aucune maladie détectée. Le poivron est en bonne santé.",
+    "symptoms": [],
+    "causes": [],
+    "treatments": [{"title": "Continuer les soins standards", "description": "Maintenir l'arrosage et la fertilisation réguliers"}],
+    "prevention": ["Surveiller régulièrement", "Maintenir les bonnes pratiques culturales"],
+    "severity": "none",
+    "affectedCrops": ["Pepper", "Bell pepper"],
+    "monitoringFrequency": "Every 14 days",
+    "confidenceRange": [85, 99]
+  },
+  "Potato___Early_blight": {
+    "name": "Potato Early Blight",
+    "nameFr": "Alternariose de la pomme de terre",
+    "description": "Maladie fongique causée par Alternaria solani, formant des taches concentriques sur les feuilles.",
+    "symptoms": ["Taches brunes cerclées de jaune", "Motif en anneaux concentriques", "Dessèchement des feuilles", "Réduction du rendement"],
+    "causes": ["Alternance chaud/humide", "Stress hydrique", "Carence en azote", "Plants stressés"],
+    "treatments": [
+      {"title": "Appliquer un fongicide", "description": "Pulvériser du chlorothalonil ou du mancozèbe tous les 7-10 jours"},
+      {"title": "Rotation des cultures", "description": "Pratiquer une rotation de 3-4 ans sans solanacées"},
+      {"title": "Fertilisation azotée", "description": "Maintenir une fertilisation azotée équilibrée pour renforcer les plantes"},
+      {"title": "Irrigation régulière", "description": "Maintenir une irrigation régulière pour éviter le stress hydrique"}
+    ],
+    "prevention": ["Utiliser des semences certifiées", "Rotation des cultures", "Éviter les excès d'humidité"],
+    "severity": "medium",
+    "affectedCrops": ["Potato"],
+    "monitoringFrequency": "Every 7 days",
+    "confidenceRange": [70, 95]
+  },
+  "Potato___Late_blight": {
+    "name": "Potato Late Blight",
+    "nameFr": "Mildiou de la pomme de terre",
+    "description": "Maladie dévastatrice causée par Phytophthora infestans, responsable de la famine irlandaise. Se développe très rapidement.",
+    "symptoms": ["Taches brunes aqueuses sur les feuilles", "Moisissure blanche sous les feuilles", "Taches brunes sur les tiges", "Pourriture brune des tubercules"],
+    "causes": ["Conditions humides et fraîches", "Irrigation par aspersion", "Drainage insuffisant", "Densité trop élevée"],
+    "treatments": [
+      {"title": "Appliquer un fongicide systémique", "description": "Pulvériser un fongicide contenant du métalaxyl ou du diméthomorphe dès les premiers symptômes"},
+      {"title": "Buttage préventif", "description": "Butter les plants pour protéger les tubercules des spores lessivées"},
+      {"title": "Détruire les fanes", "description": "Détruire les fanes 2 semaines avant la récolte pour éviter la contamination des tubercules"},
+      {"title": "Arracher les plants infectés", "description": "Arracher et détruire les plants infectés immédiatement"}
+    ],
+    "prevention": ["Utiliser des variétés résistantes", "Rotation des cultures de 4 ans", "Éviter l'irrigation par aspersion", "Assurer un bon drainage"],
+    "severity": "critical",
+    "affectedCrops": ["Potato", "Tomato"],
+    "monitoringFrequency": "Every 3 days",
+    "confidenceRange": [80, 99]
+  },
+  "Potato___healthy": {
+    "name": "Healthy Potato",
+    "nameFr": "Pomme de terre saine",
+    "description": "Aucune maladie détectée. La pomme de terre est en bonne santé.",
+    "symptoms": [],
+    "causes": [],
+    "treatments": [{"title": "Continuer les soins standards", "description": "Maintenir l'irrigation et la fertilisation régulières"}],
+    "prevention": ["Surveiller les apparitions de doryphores", "Maintenir le buttage"],
+    "severity": "none",
+    "affectedCrops": ["Potato"],
+    "monitoringFrequency": "Every 14 days",
+    "confidenceRange": [85, 99]
+  },
+  "Raspberry___healthy": {
+    "name": "Healthy Raspberry",
+    "nameFr": "Framboisier sain",
+    "description": "Aucune maladie détectée. Le framboisier est en bonne santé.",
+    "symptoms": [],
+    "causes": [],
+    "treatments": [{"title": "Continuer les soins standards", "description": "Maintenir la taille et l'irrigation régulières"}],
+    "prevention": ["Surveiller les parasites", "Tailler régulièrement"],
+    "severity": "none",
+    "affectedCrops": ["Raspberry"],
+    "monitoringFrequency": "Every 14 days",
+    "confidenceRange": [85, 99]
+  },
+  "Soybean___healthy": {
+    "name": "Healthy Soybean",
+    "nameFr": "Soja sain",
+    "description": "Aucune maladie détectée. Le soja est en bonne santé.",
+    "symptoms": [],
+    "causes": [],
+    "treatments": [{"title": "Continuer les soins standards", "description": "Maintenir la fertilisation et l'irrigation régulières"}],
+    "prevention": ["Surveiller les parasites", "Maintenir la rotation des cultures"],
+    "severity": "none",
+    "affectedCrops": ["Soybean"],
+    "monitoringFrequency": "Every 14 days",
+    "confidenceRange": [85, 99]
+  },
+  "Squash___Powdery_mildew": {
+    "name": "Squash Powdery Mildew",
+    "nameFr": "Blanc des cucurbitacées",
+    "description": "Maladie fongique causée par Erysiphe cichoracearum, formant un feutrage blanc caractéristique.",
+    "symptoms": ["Feutrage blanc poudreux sur les deux faces des feuilles", "Jaunissement et dessèchement des feuilles", "Réduction du rendement", "Fruits de moindre qualité"],
+    "causes": ["Humidité élevée sans pluie", "Températures modérées", "Densité de plantation élevée"],
+    "treatments": [
+      {"title": "Appliquer du soufre", "description": "Pulvériser du soufre mouillable tous les 7 jours dès les premiers symptômes"},
+      {"title": "Utiliser du bicarbonate", "description": "Pulvériser une solution de bicarbonate de potassium (1 càc/L d'eau) chaque semaine"},
+      {"title": "Appliquer de l'huile de neem", "description": "Pulvériser de l'huile de neem diluée pour contrôler le développement fongique"},
+      {"title": "Tailler le feuillage", "description": "Éclaircir le feuillage pour améliorer la circulation d'air"}
+    ],
+    "prevention": ["Planter des variétés résistantes", "Espacement suffisant", "Arroser au pied sans mouiller le feuillage"],
+    "severity": "medium",
+    "affectedCrops": ["Squash", "Zucchini", "Cucumber", "Melon"],
+    "monitoringFrequency": "Every 7 days",
+    "confidenceRange": [70, 95]
+  },
+  "Strawberry___Leaf_scorch": {
+    "name": "Strawberry Leaf Scorch",
+    "nameFr": "Brûlure des feuilles du fraisier",
+    "description": "Maladie fongique causée par Diplocarpon earliana, provoquant des taches pourpres sur les feuilles.",
+    "symptoms": ["Taches pourpres à brunes sur les feuilles", "Bords rouges autour des taches", "Dessèchement des feuilles", "Réduction de la vigueur"],
+    "causes": ["Humidité prolongée", "Irrigation par aspersion", "Densité de plantation élevée", "Résidus de culture"],
+    "treatments": [
+      {"title": "Appliquer un fongicide", "description": "Pulvériser un fongicide à base de captane ou de cuivre après la récolte"},
+      {"title": "Retirer les feuilles infectées", "description": "Enlever et détruire les feuilles présentant des symptômes"},
+      {"title": "Pailler le sol", "description": "Appliquer un paillis pour éviter les projections d'eau sur les feuilles"},
+      {"title": "Éviter l'irrigation par aspersion", "description": "Utiliser l'irrigation goutte-à-goutte"}
+    ],
+    "prevention": ["Planter des variétés résistantes", "Rotation des cultures", "Espacement suffisant"],
+    "severity": "medium",
+    "affectedCrops": ["Strawberry"],
+    "monitoringFrequency": "Every 7 days",
+    "confidenceRange": [65, 90]
+  },
+  "Strawberry___healthy": {
+    "name": "Healthy Strawberry",
+    "nameFr": "Fraisier sain",
+    "description": "Aucune maladie détectée. Le fraisier est en bonne santé.",
+    "symptoms": [],
+    "causes": [],
+    "treatments": [{"title": "Continuer les soins standards", "description": "Maintenir l'irrigation et la fertilisation régulières"}],
+    "prevention": ["Surveiller les parasites", "Maintenir le paillage"],
+    "severity": "none",
+    "affectedCrops": ["Strawberry"],
+    "monitoringFrequency": "Every 14 days",
+    "confidenceRange": [85, 99]
+  },
+  "Tomato___Bacterial_spot": {
+    "name": "Tomato Bacterial Spot",
+    "nameFr": "Tache bactérienne de la tomate",
+    "description": "Maladie bactérienne causée par Xanthomonas vesicatoria, affectant les feuilles et les fruits.",
+    "symptoms": ["Taches brunes imbibées d'eau sur les feuilles", "Taches surélevées sur les fruits", "Jaunissement et chute des feuilles"],
+    "causes": ["Semences infectées", "Temps chaud et humide", "Irrigation par aspersion"],
+    "treatments": [
+      {"title": "Appliquer un bactéricide cuivrique", "description": "Pulvériser un produit à base de cuivre toutes les 2 semaines"},
+      {"title": "Rotation des cultures", "description": "Ne pas planter de tomates au même endroit pendant 3 ans"},
+      {"title": "Désinfecter les semences", "description": "Traiter les semences à l'eau chaude (50°C pendant 25 min)"},
+      {"title": "Pailler le sol", "description": "Utiliser un paillis plastique pour éviter les projections"}
+    ],
+    "prevention": ["Utiliser des semences certifiées", "Éviter l'irrigation par aspersion", "Rotation des cultures"],
+    "severity": "high",
+    "affectedCrops": ["Tomato"],
+    "monitoringFrequency": "Every 5 days",
+    "confidenceRange": [70, 95]
+  },
+  "Tomato___Early_blight": {
+    "name": "Tomato Early Blight",
+    "nameFr": "Alternariose de la tomate",
+    "description": "Maladie fongique causée par Alternaria solani, commune sur les tomates en climat tempéré.",
+    "symptoms": ["Taches brunes avec anneaux concentriques", "Jaunissement autour des lésions", "Chute des feuilles inférieures", "Taches sur les tiges"],
+    "causes": ["Temps chaud et humide", "Rotation insuffisante", "Stress hydrique"],
+    "treatments": [
+      {"title": "Appliquer un fongicide", "description": "Pulvériser du chlorothalonil ou du cuivre tous les 7-10 jours"},
+      {"title": "Pailler le sol", "description": "Appliquer un paillis pour éviter les projections de spores du sol"},
+      {"title": "Tailler les feuilles basses", "description": "Retirer les feuilles inférieures pour améliorer la circulation d'air"},
+      {"title": "Rotation des cultures", "description": "Rotation minimale de 3 ans sans solanacées"}
+    ],
+    "prevention": ["Utiliser des semences certifiées", "Rotation des cultures", "Éviter l'irrigation par aspersion"],
+    "severity": "medium",
+    "affectedCrops": ["Tomato"],
+    "monitoringFrequency": "Every 7 days",
+    "confidenceRange": [70, 95]
+  },
+  "Tomato___Late_blight": {
+    "name": "Tomato Late Blight",
+    "nameFr": "Mildiou de la tomate",
+    "description": "Maladie dévastatrice causée par Phytophthora infestans. Progression très rapide en conditions humides.",
+    "symptoms": ["Taches brunes irrégulières sur les feuilles", "Moisissure blanche sous les feuilles", "Taches brunes sur les fruits", "Rapidité d'extension"],
+    "causes": ["Temps frais et humide", "Irrigation par aspersion", "Drainage insuffisant"],
+    "treatments": [
+      {"title": "Appliquer un fongicide systémique", "description": "Pulvériser un produit contenant du diméthomorphe ou du métalaxyl en urgence"},
+      {"title": "Retirer les plants infectés", "description": "Arracher et détruire immédiatement les plants infectés pour éviter la propagation"},
+      {"title": "Améliorer le drainage", "description": "Travailler le sol pour améliorer le drainage"},
+      {"title": "Espacement des plants", "description": "Augmenter l'espacement entre les plants pour améliorer l'aération"}
+    ],
+    "prevention": ["Planter des variétés résistantes", "Rotation des cultures de 4 ans", "Éviter l'irrigation par aspersion"],
+    "severity": "critical",
+    "affectedCrops": ["Tomato", "Potato"],
+    "monitoringFrequency": "Every 3 days",
+    "confidenceRange": [80, 99]
+  },
+  "Tomato___Leaf_Mold": {
+    "name": "Tomato Leaf Mold",
+    "nameFr": "Cladosporiose de la tomate",
+    "description": "Maladie fongique causée par Passalora fulva (Cladosporium fulvum), fréquente sous serre.",
+    "symptoms": ["Moisissure vert olive sous les feuilles", "Taches jaunes sur le dessus des feuilles", "Dessèchement des feuilles", "Réduction du rendement"],
+    "causes": ["Humidité élevée sous serre", "Faible ventilation", "Densité de plantation trop élevée"],
+    "treatments": [
+      {"title": "Améliorer la ventilation", "description": "Augmenter l'aération de la serre pour réduire l'humidité"},
+      {"title": "Appliquer un fongicide", "description": "Pulvériser un fongicide à base de soufre ou de cuivre"},
+      {"title": "Réduire la densité", "description": "Éclaircir les plants pour améliorer la circulation d'air"},
+      {"title": "Éviter les excès d'azote", "description": "Réduire la fertilisation azotée qui favorise la maladie"}
+    ],
+    "prevention": ["Maintenir une bonne ventilation", "Contrôler l'humidité sous serre", "Espacement suffisant"],
+    "severity": "medium",
+    "affectedCrops": ["Tomato"],
+    "monitoringFrequency": "Every 7 days",
+    "confidenceRange": [65, 90]
+  },
+  "Tomato___Septoria_leaf_spot": {
+    "name": "Tomato Septoria Leaf Spot",
+    "nameFr": "Septoriose de la tomate",
+    "description": "Maladie fongique causée par Septoria lycopersici, très fréquente sur tomates.",
+    "symptoms": ["Petites taches circulaires avec bord brun", "Points noirs au centre des taches", "Jaunissement des feuilles", "Défoliation progressive"],
+    "causes": ["Temps chaud et humide", "Résidus de culture infectés", "Rotation insuffisante"],
+    "treatments": [
+      {"title": "Appliquer un fongicide foliaire", "description": "Pulvériser du mancozèbe ou du cuivre tous les 7-10 jours"},
+      {"title": "Retirer les feuilles infectées", "description": "Enlever les feuilles inférieures présentant des symptômes"},
+      {"title": "Pailler le sol", "description": "Appliquer un paillis pour éviter les projections de spores"},
+      {"title": "Rotation des cultures", "description": "Rotation de 3-4 ans sans tomates"}
+    ],
+    "prevention": ["Rotation des cultures", "Éviter l'irrigation par aspersion", "Détruire les résidus de culture"],
+    "severity": "medium",
+    "affectedCrops": ["Tomato"],
+    "monitoringFrequency": "Every 7 days",
+    "confidenceRange": [70, 95]
+  },
+  "Tomato___Spider_mites Two-spotted_spider_mite": {
+    "name": "Tomato Spider Mites",
+    "nameFr": "Acariens tétranyques de la tomate",
+    "description": "Infestation par Tetranychus urticae, de minuscules acariens suçant la sève sous les feuilles.",
+    "symptoms": ["Petites taches jaunes sur les feuilles", "Toiles fines sous les feuilles", "Feuilles bronzées et desséchées", "Présence de petits points mobiles (acariens)"],
+    "causes": ["Temps chaud et sec", "Stress hydrique", "Utilisation d'insecticides non sélectifs"],
+    "treatments": [
+      {"title": "Pulvériser de l'eau", "description": "Un jet d'eau puissant sous les feuilles peut déloger les acariens"},
+      {"title": "Appliquer un acaricide", "description": "Utiliser un acaricide spécifique à base d'abamectine ou de spirodiclofène"},
+      {"title": "Introduire des auxiliaires", "description": "Lâcher des acariens prédateurs (Phytoseiulus persimilis)"},
+      {"title": "Huile horticole", "description": "Pulvériser de l'huile horticole légère pour étouffer les acariens"}
+    ],
+    "prevention": ["Maintenir une hygrométrie suffisante", "Arroser régulièrement", "Favoriser les auxiliaires"],
+    "severity": "medium",
+    "affectedCrops": ["Tomato"],
+    "monitoringFrequency": "Every 5 days",
+    "confidenceRange": [65, 90]
+  },
+  "Tomato___Target_Spot": {
+    "name": "Tomato Target Spot",
+    "nameFr": "Tache cible de la tomate",
+    "description": "Maladie fongique causée par Corynespora cassiicola, formant des taches concentriques caractéristiques.",
+    "symptoms": ["Taches concentriques en œil de cible", "Taches brunes sur les feuilles", "Lésions sur les tiges", "Taches sur les fruits"],
+    "causes": ["Temps chaud et humide", "Densité de plantation élevée", "Résidus de culture"],
+    "treatments": [
+      {"title": "Appliquer un fongicide", "description": "Pulvériser un fongicide à base de chlorothalonil ou de cuivre"},
+      {"title": "Améliorer l'aération", "description": "Tailler et espacer les plants pour une meilleure circulation d'air"},
+      {"title": "Rotation des cultures", "description": "Rotation de 3 ans minimum"},
+      {"title": "Paillage", "description": "Pailler le sol pour éviter les projections de spores"}
+    ],
+    "prevention": ["Rotation des cultures", "Éviter l'irrigation par aspersion", "Détruire les résidus de culture"],
+    "severity": "medium",
+    "affectedCrops": ["Tomato"],
+    "monitoringFrequency": "Every 7 days",
+    "confidenceRange": [65, 90]
+  },
+  "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+    "name": "Tomato Yellow Leaf Curl Virus",
+    "nameFr": "Virus de l'enroulement jaune de la tomate",
+    "description": "Maladie virale transmise par l'aleurode (Bemisia tabaci). Très nuisible aux cultures de tomates.",
+    "symptoms": ["Enroulement des feuilles vers le haut", "Jaunissement des feuilles", "Rabougrissement des plants", "Réduction sévère du rendement"],
+    "causes": ["Piqûres d'aleurodes infectées", "Proximité de cultures infectées", "Climat chaud favorable aux aleurodes"],
+    "treatments": [
+      {"title": "Contrôler les aleurodes", "description": "Appliquer des insecticides spécifiques contre les aleurodes (Bemisia tabaci)"},
+      {"title": "Installer des filets", "description": "Protéger les cultures avec des filets anti-insectes"},
+      {"title": "Pièges jaunes", "description": "Utiliser des pièges chromatiques jaunes collants pour capturer les aleurodes"},
+      {"title": "Arracher les plants infectés", "description": "Arracher et détruire immédiatement les plants virosés"}
+    ],
+    "prevention": ["Utiliser des variétés résistantes", "Protection par filets", "Désinfection des outils"],
+    "severity": "critical",
+    "affectedCrops": ["Tomato"],
+    "monitoringFrequency": "Every 3 days",
+    "confidenceRange": [75, 99]
+  },
+  "Tomato___Tomato_mosaic_virus": {
+    "name": "Tomato Mosaic Virus",
+    "nameFr": "Virus de la mosaïque de la tomate",
+    "description": "Maladie virale très contagieuse causée par le ToMV, transmise par contact et par les semences.",
+    "symptoms": ["Mosaïque jaune-vert sur les feuilles", "Déformation des feuilles", "Marbrure des fruits", "Rabougrissement du plant"],
+    "causes": ["Semences infectées", "Contact par les mains ou outils contaminés", "Résidus de culture infectés"],
+    "treatments": [
+      {"title": "Arracher les plants virosés", "description": "Arracher et détruire immédiatement les plants infectés"},
+      {"title": "Désinfecter les outils", "description": "Désinfecter les outils, mains et surfaces avec du lait écrémé ou de l'eau de Javel"},
+      {"title": "Laver les mains", "description": "Se laver soigneusement les mains avec du savon avant de toucher les plants sains"},
+      {"title": "Rotation des cultures", "description": "Éviter de replanter des tomates au même endroit pendant 2 ans"}
+    ],
+    "prevention": ["Utiliser des semences certifiées", "Désinfection régulière des outils", "Éviter le contact avec les plants suspects"],
+    "severity": "high",
+    "affectedCrops": ["Tomato"],
+    "monitoringFrequency": "Every 5 days",
+    "confidenceRange": [75, 99]
+  },
+  "Tomato___healthy": {
+    "name": "Healthy Tomato",
+    "nameFr": "Tomate saine",
+    "description": "Aucune maladie détectée. La tomate est en bonne santé.",
+    "symptoms": [],
+    "causes": [],
+    "treatments": [{"title": "Continuer les soins standards", "description": "Maintenir l'arrosage régulier et la fertilisation équilibrée"}],
+    "prevention": ["Surveiller les parasites", "Maintenir les bonnes pratiques culturales"],
+    "severity": "none",
+    "affectedCrops": ["Tomato"],
+    "monitoringFrequency": "Every 14 days",
+    "confidenceRange": [85, 99]
+  }
+}

@@ -1,0 +1,477 @@
+{
+"Apple___Apple_scab": {
+"severity": "Medium",
+"category": "Fungal Disease",
+"description": "Apple scab causes dark lesions on leaves and fruits.",
+"recommendations": [
+"Remove infected leaves and fruits.",
+"Apply preventive fungicide.",
+"Improve air circulation."
+],
+"fertilizer": "NPK 10-10-10",
+"watering": "Moderate"
+},
+
+"Corn_(maize)__*Common_rust*": {
+"severity": "Medium",
+"category": "Fungal Disease",
+"description": "Rust-colored pustules on leaves.",
+"recommendations": [
+"Use resistant varieties.",
+"Apply fungicide if necessary."
+],
+"fertilizer": "NPK 20-10-10",
+"watering": "Normal"
+},
+
+
+"Apple___Black_rot": {
+"severity": "High",
+"category": "Fungal Disease",
+"description": "Black rot affects fruits, leaves and branches.",
+"recommendations": [
+"Prune infected branches.",
+"Remove infected fruits.",
+"Apply fungicide treatment."
+],
+"fertilizer": "NPK 12-12-17",
+"watering": "Moderate"
+},
+
+"Apple___Cedar_apple_rust": {
+"severity": "Medium",
+"category": "Fungal Disease",
+"description": "Rust disease causing orange spots on leaves.",
+"recommendations": [
+"Remove infected leaves.",
+"Monitor nearby cedar trees.",
+"Apply fungicide."
+],
+"fertilizer": "NPK 10-10-10",
+"watering": "Normal"
+},
+
+"Apple___healthy": {
+"severity": "None",
+"category": "Healthy",
+"description": "Apple plant is healthy.",
+"recommendations": [
+"Continue monitoring.",
+"Maintain irrigation.",
+"Apply preventive nutrition."
+],
+"fertilizer": "Organic Compost",
+"watering": "Normal"
+},
+
+"Blueberry___healthy": {
+"severity": "None",
+"category": "Healthy",
+"description": "Blueberry plant is healthy.",
+"recommendations": [
+"Maintain current care practices."
+],
+"fertilizer": "Organic Fertilizer",
+"watering": "Normal"
+},
+
+"Cherry_(including_sour)___Powdery_mildew": {
+"severity": "Medium",
+"category": "Fungal Disease",
+"description": "White powdery growth on leaves.",
+"recommendations": [
+"Remove infected leaves.",
+"Improve ventilation.",
+"Apply fungicide."
+],
+"fertilizer": "NPK 10-10-10",
+"watering": "Moderate"
+},
+
+"Cherry_(including_sour)___healthy": {
+"severity": "None",
+"category": "Healthy",
+"description": "Cherry plant is healthy.",
+"recommendations": [
+"Continue routine care."
+],
+"fertilizer": "Organic Compost",
+"watering": "Normal"
+},
+
+"Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+"severity": "Medium",
+"category": "Fungal Disease",
+"description": "Gray leaf lesions reducing photosynthesis.",
+"recommendations": [
+"Rotate crops.",
+"Apply fungicide.",
+"Remove infected residues."
+],
+"fertilizer": "NPK 20-10-10",
+"watering": "Moderate"
+},
+
+"Corn_(maize)__Common_rust": {
+"severity": "Medium",
+"category": "Fungal Disease",
+"description": "Rust-colored pustules on leaves.",
+"recommendations": [
+"Use resistant varieties.",
+"Apply fungicide if necessary."
+],
+"fertilizer": "NPK 20-10-10",
+"watering": "Normal"
+},
+
+"Corn_(maize)___Northern_Leaf_Blight": {
+"severity": "High",
+"category": "Fungal Disease",
+"description": "Long gray-green lesions on leaves.",
+"recommendations": [
+"Apply fungicide.",
+"Rotate crops.",
+"Remove infected residues."
+],
+"fertilizer": "NPK 20-10-10",
+"watering": "Moderate"
+},
+
+"Corn_(maize)___healthy": {
+"severity": "None",
+"category": "Healthy",
+"description": "Corn plant is healthy.",
+"recommendations": [
+"Continue monitoring."
+],
+"fertilizer": "NPK 20-10-10",
+"watering": "Normal"
+},
+
+"Grape___Black_rot": {
+"severity": "High",
+"category": "Fungal Disease",
+"description": "Dark lesions on leaves and grapes.",
+"recommendations": [
+"Remove infected grapes.",
+"Apply fungicide."
+],
+"fertilizer": "NPK 12-12-17",
+"watering": "Moderate"
+},
+
+"Grape___Esca_(Black_Measles)": {
+"severity": "High",
+"category": "Fungal Disease",
+"description": "Wood disease affecting grapevine health.",
+"recommendations": [
+"Prune infected wood.",
+"Disinfect tools."
+],
+"fertilizer": "Organic Compost",
+"watering": "Moderate"
+},
+
+"Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": {
+"severity": "Medium",
+"category": "Fungal Disease",
+"description": "Leaf spot disease affecting foliage.",
+"recommendations": [
+"Apply fungicide.",
+"Remove infected leaves."
+],
+"fertilizer": "NPK 12-12-17",
+"watering": "Normal"
+},
+
+"Grape___healthy": {
+"severity": "None",
+"category": "Healthy",
+"description": "Grape plant is healthy.",
+"recommendations": [
+"Maintain preventive care."
+],
+"fertilizer": "Organic Compost",
+"watering": "Normal"
+},
+
+"Orange___Haunglongbing_(Citrus_greening)": {
+"severity": "Critical",
+"category": "Bacterial Disease",
+"description": "Severe citrus disease reducing fruit quality.",
+"recommendations": [
+"Remove infected trees.",
+"Control insect vectors.",
+"Monitor nearby orchards."
+],
+"fertilizer": "NPK 15-15-15",
+"watering": "Moderate"
+},
+
+"Peach___Bacterial_spot": {
+"severity": "High",
+"category": "Bacterial Disease",
+"description": "Dark lesions on leaves and fruits.",
+"recommendations": [
+"Remove infected material.",
+"Apply copper treatment."
+],
+"fertilizer": "NPK 10-10-10",
+"watering": "Moderate"
+},
+
+"Peach___healthy": {
+"severity": "None",
+"category": "Healthy",
+"description": "Peach plant is healthy.",
+"recommendations": [
+"Continue normal care."
+],
+"fertilizer": "Organic Compost",
+"watering": "Normal"
+},
+
+"Pepper,_bell___Bacterial_spot": {
+"severity": "High",
+"category": "Bacterial Disease",
+"description": "Leaf and fruit spotting disease.",
+"recommendations": [
+"Remove infected leaves.",
+"Apply copper-based treatment."
+],
+"fertilizer": "NPK 10-10-10",
+"watering": "Moderate"
+},
+
+"Pepper,_bell___healthy": {
+"severity": "None",
+"category": "Healthy",
+"description": "Bell pepper plant is healthy.",
+"recommendations": [
+"Maintain current practices."
+],
+"fertilizer": "Organic Compost",
+"watering": "Normal"
+},
+
+"Potato___Early_blight": {
+"severity": "Medium",
+"category": "Fungal Disease",
+"description": "Brown concentric lesions on leaves.",
+"recommendations": [
+"Apply fungicide.",
+"Remove infected leaves."
+],
+"fertilizer": "NPK 10-10-10",
+"watering": "Moderate"
+},
+
+"Potato___Late_blight": {
+"severity": "Critical",
+"category": "Fungal Disease",
+"description": "Rapidly spreading disease causing severe damage.",
+"recommendations": [
+"Immediate treatment required.",
+"Destroy heavily infected plants.",
+"Apply systemic fungicide."
+],
+"fertilizer": "NPK 12-12-17",
+"watering": "Low"
+},
+
+"Potato___healthy": {
+"severity": "None",
+"category": "Healthy",
+"description": "Potato plant is healthy.",
+"recommendations": [
+"Continue monitoring."
+],
+"fertilizer": "Organic Compost",
+"watering": "Normal"
+},
+"Raspberry___healthy": {
+  "severity": "None",
+  "category": "Healthy",
+  "description": "Raspberry plant is healthy.",
+  "recommendations": [
+    "Maintain regular monitoring.",
+    "Continue balanced irrigation."
+  ],
+  "fertilizer": "Organic Compost",
+  "watering": "Normal"
+},
+
+"Soybean___healthy": {
+  "severity": "None",
+  "category": "Healthy",
+  "description": "Soybean plant is healthy.",
+  "recommendations": [
+    "Maintain proper fertilization.",
+    "Monitor crop growth regularly."
+  ],
+  "fertilizer": "NPK 20-20-20",
+  "watering": "Normal"
+},
+
+"Squash___Powdery_mildew": {
+  "severity": "Medium",
+  "category": "Fungal Disease",
+  "description": "White powdery fungal growth on leaves.",
+  "recommendations": [
+    "Remove infected leaves.",
+    "Improve air circulation.",
+    "Apply sulfur fungicide."
+  ],
+  "fertilizer": "NPK 10-10-10",
+  "watering": "Moderate"
+},
+
+"Strawberry___Leaf_scorch": {
+  "severity": "Medium",
+  "category": "Fungal Disease",
+  "description": "Leaf edges become brown and dry.",
+  "recommendations": [
+    "Remove infected leaves.",
+    "Reduce humidity.",
+    "Apply fungicide."
+  ],
+  "fertilizer": "NPK 10-10-10",
+  "watering": "Moderate"
+},
+
+"Strawberry___healthy": {
+  "severity": "None",
+  "category": "Healthy",
+  "description": "Strawberry plant is healthy.",
+  "recommendations": [
+    "Continue preventive care."
+  ],
+  "fertilizer": "Organic Compost",
+  "watering": "Normal"
+},
+
+"Tomato___Bacterial_spot": {
+  "severity": "High",
+  "category": "Bacterial Disease",
+  "description": "Dark lesions affecting leaves and fruits.",
+  "recommendations": [
+    "Remove infected leaves.",
+    "Avoid overhead irrigation.",
+    "Apply copper bactericide."
+  ],
+  "fertilizer": "NPK 10-10-10",
+  "watering": "Moderate"
+},
+
+"Tomato___Early_blight": {
+  "severity": "Medium",
+  "category": "Fungal Disease",
+  "description": "Dark concentric spots on older leaves.",
+  "recommendations": [
+    "Apply fungicide.",
+    "Improve ventilation."
+  ],
+  "fertilizer": "NPK 10-10-10",
+  "watering": "Moderate"
+},
+
+"Tomato___Late_blight": {
+  "severity": "Critical",
+  "category": "Fungal Disease",
+  "description": "Highly destructive disease affecting leaves and fruits.",
+  "recommendations": [
+    "Immediate treatment required.",
+    "Destroy infected plants.",
+    "Apply systemic fungicide."
+  ],
+  "fertilizer": "NPK 12-12-17",
+  "watering": "Low"
+},
+
+"Tomato___Leaf_Mold": {
+  "severity": "Medium",
+  "category": "Fungal Disease",
+  "description": "Yellow spots with mold growth under leaves.",
+  "recommendations": [
+    "Reduce humidity.",
+    "Improve ventilation.",
+    "Apply fungicide."
+  ],
+  "fertilizer": "NPK 10-10-10",
+  "watering": "Moderate"
+},
+
+"Tomato___Septoria_leaf_spot": {
+  "severity": "Medium",
+  "category": "Fungal Disease",
+  "description": "Small circular lesions on leaves.",
+  "recommendations": [
+    "Remove infected leaves.",
+    "Apply fungicide."
+  ],
+  "fertilizer": "NPK 10-10-10",
+  "watering": "Moderate"
+},
+
+"Tomato___Spider_mites Two-spotted_spider_mite": {
+  "severity": "High",
+  "category": "Pest Infestation",
+  "description": "Spider mites causing yellow leaves and damage.",
+  "recommendations": [
+    "Apply miticide.",
+    "Increase humidity.",
+    "Remove damaged leaves."
+  ],
+  "fertilizer": "NPK 10-10-10",
+  "watering": "Normal"
+},
+
+"Tomato___Target_Spot": {
+  "severity": "Medium",
+  "category": "Fungal Disease",
+  "description": "Brown circular lesions with concentric rings.",
+  "recommendations": [
+    "Remove infected foliage.",
+    "Apply fungicide."
+  ],
+  "fertilizer": "NPK 10-10-10",
+  "watering": "Moderate"
+},
+
+"Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+  "severity": "Critical",
+  "category": "Viral Disease",
+  "description": "Yellow curled leaves and reduced yield.",
+  "recommendations": [
+    "Remove infected plants.",
+    "Control whiteflies.",
+    "Use resistant varieties."
+  ],
+  "fertilizer": "NPK 12-12-17",
+  "watering": "Moderate"
+},
+
+"Tomato___Tomato_mosaic_virus": {
+  "severity": "Critical",
+  "category": "Viral Disease",
+  "description": "Mosaic patterns and leaf deformation.",
+  "recommendations": [
+    "Remove infected plants.",
+    "Disinfect tools.",
+    "Avoid spreading contamination."
+  ],
+  "fertilizer": "NPK 12-12-17",
+  "watering": "Moderate"
+},
+
+"Tomato___healthy": {
+  "severity": "None",
+  "category": "Healthy",
+  "description": "Tomato plant is healthy.",
+  "recommendations": [
+    "Continue monitoring.",
+    "Maintain proper nutrition."
+  ],
+  "fertilizer": "Organic Compost",
+  "watering": "Normal"
+}}
