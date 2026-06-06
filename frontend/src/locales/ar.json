@@ -48,7 +48,8 @@
     "error": "خطأ",
     "networkError": "تعذر الاتصال بالخادم",
     "noResults": "لم يتم العثور على نتائج",
-    "noResultsHint": "حاول تعديل معايير البحث أو التصفية"
+    "noResultsHint": "حاول تعديل معايير البحث أو التصفية",
+    "unavailable": "غير متاح"
   },
   "dashboard": {
     "title": "نظرة عامة على لوحة القيادة",
@@ -102,7 +103,16 @@
     "now": "الآن",
     "frames": "إطار",
     "aerialSurveillanceActive": "المراقبة الجوية نشطة",
-    "loadingDroneData": "جارٍ تحميل بيانات الطائرة..."
+    "loadingDroneData": "جارٍ تحميل بيانات الطائرة...",
+    "yoloDetections": "اكتشافات YOLO المباشرة",
+    "yoloStatus": "حالة YOLO",
+    "position": "الموقع:",
+    "cnnClassification": "تصنيف CNN:",
+    "analyzing": "جارٍ التحليل...",
+    "noYoloDetections": "لا توجد اكتشافات YOLO حالياً",
+    "estimatedViaYolo": "مقدر عبر YOLO",
+    "connectionLost": "انقطع الاتصال",
+    "droneServiceUnavailable": "خدمة الطائرة غير متوفرة"
   },
   "fieldMap": {
     "title": "خريطة الحقول والمناطق",

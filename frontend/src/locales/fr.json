@@ -48,7 +48,8 @@
     "error": "Erreur",
     "networkError": "Impossible de contacter le serveur",
     "noResults": "Aucun résultat trouvé",
-    "noResultsHint": "Essayez d'ajuster vos critères de recherche ou de filtre"
+    "noResultsHint": "Essayez d'ajuster vos critères de recherche ou de filtre",
+    "unavailable": "Indisponible"
   },
   "dashboard": {
     "title": "Aperçu du Tableau de Bord",
@@ -102,7 +103,16 @@
     "now": "Maintenant",
     "frames": "images",
     "aerialSurveillanceActive": "Surveillance Aérienne Active",
-    "loadingDroneData": "Chargement des données du drone..."
+    "loadingDroneData": "Chargement des données du drone...",
+    "yoloDetections": "Détections YOLO en direct",
+    "yoloStatus": "Statut YOLO",
+    "position": "Position:",
+    "cnnClassification": "Classification CNN:",
+    "analyzing": "Analyse en cours...",
+    "noYoloDetections": "Aucune détection YOLO pour le moment",
+    "estimatedViaYolo": "estimé via YOLO",
+    "connectionLost": "Connexion perdue",
+    "droneServiceUnavailable": "Service drone indisponible"
   },
   "fieldMap": {
     "title": "Carte des Champs & Zones",

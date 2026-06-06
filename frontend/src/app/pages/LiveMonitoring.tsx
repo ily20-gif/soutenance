@@ -21,9 +21,13 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
+import { io, Socket } from "socket.io-client";
+
+const SOCKET_URL = "http://localhost:5102";
 
 type DroneData = {
   timestamp: string;
+  drone_id: string;
   zone: string;
   battery_pct: number;
   altitude_m: number;
@@ -49,6 +53,7 @@ type YoloDetection = {
     x1: number; y1: number;
     x2: number; y2: number;
     width_pct: number; height_pct: number;
+    center_x: number; center_y: number;
   };
   disease_classification?: {
     label: string;
@@ -69,9 +74,8 @@ function getClassStyle(className: string) {
   return CLASS_COLORS[className.toLowerCase()] || CLASS_DEFAULT;
 }
 
-const VIDEO_URL = "https://assets.mixkit.co/videos/822/822-1080.mp4";
-const FETCH_INTERVAL = 1500;
-const YOLO_INTERVAL = 3000;
+const VIDEO_URL = "https://assets.mixkit.co/videos/35853/35853-720.mp4";
+const YOLO_INTERVAL = 2000;
 
 export function LiveMonitoring() {
   const { t } = useTranslation();
@@ -87,23 +91,24 @@ export function LiveMonitoring() {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const yoloRef = useRef<AbortController | null>(null);
+  const socketRef = useRef<Socket | null>(null);
 
+  // WebSocket for drone telemetry
   useEffect(() => {
-    if (!isPlaying) return;
-    const interval = setInterval(async () => {
-      try {
-        const response = await fetch("http://localhost:3000/api/trame");
-        const data = await response.json();
-        setDroneData(data);
-        setHistory((prev) => [...prev.slice(-180), data]);
-        setError(null);
-      } catch {
-        console.warn("Failed to fetch drone data");
-      }
-    }, FETCH_INTERVAL);
-    return () => clearInterval(interval);
-  }, [isPlaying]);
+    socketRef.current = io(SOCKET_URL, { transports: ["websocket", "polling"] });
 
+    socketRef.current.on("connect", () => setError(null));
+    socketRef.current.on("trame_drone", (data: any) => {
+      setDroneData(data);
+      setHistory((prev) => [...prev.slice(-180), data]);
+    });
+    socketRef.current.on("disconnect", () => setError(t("liveMonitoring.connectionLost")));
+    socketRef.current.on("connect_error", () => setError(t("liveMonitoring.droneServiceUnavailable")));
+
+    return () => { socketRef.current?.disconnect(); };
+  }, []);
+
+  // YOLO detection from video frames
   useEffect(() => {
     if (!isPlaying || !videoRef.current) return;
     yoloRef.current = new AbortController();
@@ -153,7 +158,6 @@ export function LiveMonitoring() {
         }
       } catch (err: any) {
         if (err.name !== "AbortError") {
-          console.warn("YOLO detection error:", err.message);
           setYoloStatus("error");
           setError("YOLO service unavailable");
         }
@@ -240,7 +244,7 @@ export function LiveMonitoring() {
       </style></head><body>
       <h1>Rapport de Surveillance Agricole</h1>
       <p>AGRISM - ${new Date().toLocaleDateString("fr-FR")}</p>
-      ${yoloNdvi != null ? `<p><strong>NDVI (YOLO):</strong> ${yoloNdvi.toFixed(3)}</p>` : ""}
+      ${effectiveNdvi != null ? `<p><strong>NDVI (YOLO):</strong> ${effectiveNdvi.toFixed(3)}</p>` : ""}
       <div class="section">
         <h2>Données du Drone</h2>
         <div class="grid">
@@ -270,10 +274,10 @@ export function LiveMonitoring() {
     printWindow.document.close();
     printWindow.focus();
     setTimeout(() => printWindow.print(), 500);
-  }, [droneData, yoloDetections, effectiveNdvi, yoloNdvi]);
+  }, [droneData, yoloDetections, effectiveNdvi]);
 
-  const flightMinutes = Math.floor(history.length / 60);
-  const flightSeconds = history.length % 60;
+  const flightMinutes = Math.floor(history.length / 30);
+  const flightSeconds = (history.length % 30) * 2;
   const flightTimeStr = `${String(flightMinutes).padStart(2, "0")}:${String(flightSeconds).padStart(2, "0")}`;
   const areaScanned = (history.length * 0.004).toFixed(1);
 
@@ -294,7 +298,7 @@ export function LiveMonitoring() {
               <div className="bg-gradient-to-r from-primary to-primary/80 p-4 flex items-center justify-between">
                 <div className="flex items-center gap-4 text-white">
                   <div className="flex items-center gap-2 px-3 py-1.5 bg-white/20 backdrop-blur-sm rounded-lg">
-                    <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse" />
+                    <div className={`w-2 h-2 ${yoloStatus === "active" ? "bg-green-500" : "bg-red-500"} rounded-full animate-pulse`} />
                     <span className="text-sm font-medium">{t("common.live")}</span>
                   </div>
                   <div className="flex items-center gap-2 text-sm">
@@ -346,7 +350,7 @@ export function LiveMonitoring() {
                         className="absolute -top-7 left-0 px-2 py-0.5 text-white text-[10px] rounded-t whitespace-nowrap"
                         style={{ backgroundColor: style.border }}
                       >
-                        {det.agriculture_label} • {det.confidence}%
+                        {style.label} • {det.confidence}%
                       </div>
                     </div>
                   );
@@ -354,11 +358,15 @@ export function LiveMonitoring() {
 
                 <div className="absolute top-4 left-4">
                   <div className="px-3 py-2 bg-black/60 backdrop-blur-sm text-white text-sm rounded-lg">
-                    {t("dashboard.zoneLabel", { zone: droneData?.zone?.charAt(0) ?? "—" })}
+                    {droneData?.drone_id ?? "DRONE-01"}
                   </div>
                 </div>
                 <div className="absolute top-4 right-4">
-                  <div className="px-3 py-2 bg-black/60 backdrop-blur-sm text-white text-sm rounded-lg">
+                  <div className={`px-3 py-2 backdrop-blur-sm text-white text-sm rounded-lg ${
+                    droneData?.zone_status === "Critical" ? "bg-red-600/80" :
+                    droneData?.zone_status === "Risk" ? "bg-yellow-600/80" :
+                    "bg-green-600/80"
+                  }`}>
                     {droneData?.zone_status ?? "—"}
                   </div>
                 </div>
@@ -405,12 +413,12 @@ export function LiveMonitoring() {
             <div className="bg-card p-6 rounded-xl border border-border shadow-sm">
               <h3 className="text-foreground font-semibold mb-4 flex items-center gap-2">
                 <Scan className="w-5 h-5 text-primary" />
-                Détections YOLO en direct
+                {t("liveMonitoring.yoloDetections")}
                 {yoloStatus === "active" && (
-                  <span className="text-xs text-green-600 bg-green-50 px-2 py-0.5 rounded-full">actif</span>
+                  <span className="text-xs text-green-600 bg-green-50 px-2 py-0.5 rounded-full">{t("common.active")}</span>
                 )}
                 {yoloStatus === "error" && (
-                  <span className="text-xs text-red-600 bg-red-50 px-2 py-0.5 rounded-full">indisponible</span>
+                  <span className="text-xs text-red-600 bg-red-50 px-2 py-0.5 rounded-full">{t("common.unavailable")}</span>
                 )}
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -427,13 +435,13 @@ export function LiveMonitoring() {
                         </div>
                       </div>
                       <div className="space-y-1 text-sm">
-                        <p className={`font-medium ${style.text}`}>Confiance: {det.confidence}%</p>
+                        <p className={`font-medium ${style.text}`}>{t("common.confidence")}: {det.confidence}%</p>
                         <p className="text-muted-foreground">
-                          Position: ({det.bbox_percent.x1.toFixed(0)}%, {det.bbox_percent.y1.toFixed(0)}%)
+                          {t("liveMonitoring.position")} ({det.bbox_percent.x1.toFixed(0)}%, {det.bbox_percent.y1.toFixed(0)}%)
                         </p>
                         {det.disease_classification && (
                           <div className="mt-2 pt-2" style={{ borderTop: `1px solid ${style.border}40` }}>
-                            <p className="text-xs text-muted-foreground">Classification CNN:</p>
+                            <p className="text-xs text-muted-foreground">{t("liveMonitoring.cnnClassification")}:</p>
                             <p className="font-medium text-foreground text-sm">
                               {det.disease_classification.label}
                               <span className={style.text}>&nbsp;({det.disease_classification.confidence}%)</span>
@@ -446,7 +454,7 @@ export function LiveMonitoring() {
                 })}
                 {yoloDetections.length === 0 && (
                   <p className="text-muted-foreground text-sm col-span-2 text-center py-8">
-                    {yoloStatus === "analyzing" ? "Analyse en cours..." : "Aucune détection YOLO pour le moment"}
+                    {yoloStatus === "analyzing" ? t("liveMonitoring.analyzing") : t("liveMonitoring.noYoloDetections")}
                   </p>
                 )}
               </div>
@@ -474,13 +482,13 @@ export function LiveMonitoring() {
                 </div>
                 <div className="flex items-center justify-between p-3 bg-muted rounded-lg">
                   <span className="text-sm text-muted-foreground">{t("liveMonitoring.speed")}</span>
-                  <span className="text-sm font-medium text-foreground">{droneData?.speed_kmh ? `${droneData.speed_kmh} km/h` : "—"}</span>
+                  <span className="text-sm font-medium text-foreground">{droneData?.wind_kmh ? `${droneData.wind_kmh} km/h` : "—"}</span>
                 </div>
               </div>
             </div>
 
             <div className="bg-card p-6 rounded-xl border border-border shadow-sm">
-              <h3 className="text-foreground font-semibold mb-4">Indice de Santé NDVI</h3>
+              <h3 className="text-foreground font-semibold mb-4">{t("liveMonitoring.ndviHealthIndex")}</h3>
               <div className="flex justify-center">
                 <div className="w-40 h-40 rounded-full flex items-center justify-center" style={{
                   background: `conic-gradient(${(effectiveNdvi ?? 0) < 0.4 ? "#ef4444" : (effectiveNdvi ?? 0) < 0.7 ? "#f59e0b" : "#22c55e"} ${(effectiveNdvi ?? 0) * 100}%, #e5e7eb 0%)`,
@@ -493,11 +501,9 @@ export function LiveMonitoring() {
               </div>
               <div className="mt-4 text-center">
                 <span className={`font-semibold ${(effectiveNdvi ?? 0) < 0.4 ? "text-red-500" : (effectiveNdvi ?? 0) < 0.7 ? "text-yellow-500" : "text-green-500"}`}>
-                  {(effectiveNdvi ?? 0) < 0.4 ? "Végétation Pauvre" : (effectiveNdvi ?? 0) < 0.7 ? "Végétation Modérée" : "Végétation Saine"}
+                  {(effectiveNdvi ?? 0) < 0.4 ? t("liveMonitoring.poorVegetation") : (effectiveNdvi ?? 0) < 0.7 ? t("liveMonitoring.moderateVegetation") : t("liveMonitoring.healthyVegetation")}
                 </span>
-                {yoloNdvi != null && (
-                  <p className="text-xs text-muted-foreground mt-1">estimé via YOLO</p>
-                )}
+                <p className="text-xs text-muted-foreground mt-1">{t("liveMonitoring.estimatedViaYolo")}</p>
               </div>
             </div>
 
