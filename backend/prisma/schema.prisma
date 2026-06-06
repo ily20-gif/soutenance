@@ -1,0 +1,171 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String   @id @default(uuid())
+  email         String   @unique
+  passwordHash  String
+  name          String
+  lang          String   @default("fr")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  farms           Farm[]
+  alertPreferences AlertPreference[]
+}
+
+model Farm {
+  id       String @id @default(uuid())
+  name     String
+  location String?
+  userId   String
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  fields Field[]
+}
+
+model Field {
+  id     String @id @default(uuid())
+  name   String
+  farmId String
+  farm   Farm   @relation(fields: [farmId], references: [id], onDelete: Cascade)
+
+  zones       Zone[]
+  plantings   Planting[]
+  missions    DroneMission[]
+  analyses    ImageAnalysis[]
+  predictions RiskPrediction[]
+  alerts      Alert[]
+}
+
+model Zone {
+  id      String @id @default(uuid())
+  name    String
+  fieldId String
+  field   Field  @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+
+  detections Detection[]
+}
+
+model CropType {
+  id   String @id @default(uuid())
+  name String @unique
+
+  plantings Planting[]
+}
+
+model Planting {
+  id         DateTime @id @default(now())
+  fieldId    String
+  field      Field    @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+  cropTypeId String
+  cropType   CropType @relation(fields: [cropTypeId], references: [id])
+  plantedAt  DateTime @default(now())
+  harvestedAt DateTime?
+}
+
+model DroneMission {
+  id        String   @id @default(uuid())
+  droneId   String   @default("DRONE-01")
+  fieldId   String
+  field     Field    @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+  status    String   @default("active")
+  startedAt DateTime @default(now())
+  endedAt   DateTime?
+
+  telemetry TelemetryFrame[]
+}
+
+model TelemetryFrame {
+  id          String        @id @default(uuid())
+  missionId   String
+  mission     DroneMission  @relation(fields: [missionId], references: [id], onDelete: Cascade)
+  zone        String?
+  timestamp   DateTime      @default(now())
+  batteryPct  Float
+  altitudeM   Float
+  temperatureC Float
+  humidityPct Float
+  windKmh     Float
+  speedKmh    Float
+  ndvi        Float
+  zoneStatus  String
+
+  detection Detection?
+}
+
+model Detection {
+  id                String         @id @default(uuid())
+  label             String
+  type              String
+  confidence        Float
+  bboxX             Float?
+  bboxY             Float?
+  bboxWidth         Float?
+  bboxHeight        Float?
+  zoneId            String?
+  zone              Zone?          @relation(fields: [zoneId], references: [id])
+  telemetryFrameId  String?        @unique
+  telemetryFrame    TelemetryFrame? @relation(fields: [telemetryFrameId], references: [id])
+  imageAnalysisId   String?       @unique
+  imageAnalysis     ImageAnalysis? @relation(fields: [imageAnalysisId], references: [id])
+  createdAt         DateTime       @default(now())
+}
+
+model ImageAnalysis {
+  id         String    @id @default(uuid())
+  fieldId    String
+  field      Field     @relation(fields: [fieldId], references: [id])
+  imagePath  String
+  disease    String
+  confidence Float
+  severity   String
+  userId     String?
+  createdAt  DateTime  @default(now())
+
+  detection Detection?
+}
+
+model RiskPrediction {
+  id               String   @id @default(uuid())
+  fieldId          String
+  field            Field    @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+  temperature      Float
+  humidity         Float
+  rainfall         Float
+  soilType         String
+  cropType         String
+  diseaseRisk      String
+  pestRisk         String
+  waterStress      String
+  nutritionDeficit String
+  recommendations  String[]
+  createdAt        DateTime @default(now())
+}
+
+model Alert {
+  id          String   @id @default(uuid())
+  fieldId     String
+  field       Field    @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+  type        String
+  severity    String
+  title       String
+  description String
+  resolved    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  resolvedAt  DateTime?
+}
+
+model AlertPreference {
+  id           String  @id @default(uuid())
+  userId       String
+  user         User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  emailEnabled Boolean @default(true)
+  pushEnabled  Boolean @default(true)
+  criticalOnly Boolean @default(false)
+}
