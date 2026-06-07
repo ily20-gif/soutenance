@@ -139,7 +139,11 @@
     "generateReport": "إنشاء تقرير",
     "scheduleInspection": "جدولة تفتيش",
     "compass": "ش",
-    "scale": "المقياس: 1:1000"
+    "scale": "المقياس: 1:1000",
+    "temperature": "درجة الحرارة",
+    "humidity": "الرطوبة",
+    "cropType": "نوع المحصول",
+    "viewInMonitoring": "عرض في المراقبة"
   },
   "upload": {
     "title": "رفع وتحليل",

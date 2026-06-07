@@ -101,6 +101,8 @@ export function LiveMonitoring() {
   const [error, setError] = useState<string | null>(null);
   const [feedSource, setFeedSource] = useState<"video" | "drone">("video");
   const [videoError, setVideoError] = useState(false);
+  const [selectedDrone, setSelectedDrone] = useState("DRONE-01");
+  const DRONES = ["DRONE-01", "DRONE-02", "DRONE-03"];
   const [liveTelemetry, setLiveTelemetry] = useState<{
     battery: number; altitude: number; temperature: number; humidity: number;
     wind: number; speed: number; ndvi: number; zone: string; zoneStatus: "Healthy" | "Critical" | "Risk";
@@ -530,7 +532,7 @@ export function LiveMonitoring() {
     ndvi: effectiveNdvi ?? droneData.ndvi,
     timestamp: droneData.timestamp,
   } : {
-    droneId: "DRONE-01",
+    droneId: selectedDrone,
     zone: liveTelemetry.zone,
     zoneStatus: liveTelemetry.zoneStatus,
     battery: liveTelemetry.battery,
@@ -601,6 +603,18 @@ export function LiveMonitoring() {
                       <option value="video">{t("liveMonitoring.demoVideo")}</option>
                     </select>
                   </div>
+                  {feedSource === "drone" && (
+                    <div className="flex items-center gap-2 bg-white/10 px-2 py-1 rounded-lg">
+                      <Radio className="w-3.5 h-3.5 text-white/80" />
+                      <select
+                        value={selectedDrone}
+                        onChange={(e) => setSelectedDrone(e.target.value)}
+                        className="bg-transparent text-white text-xs font-semibold focus:outline-none border-none cursor-pointer [color-scheme:dark]"
+                      >
+                        {DRONES.map((d) => <option key={d} value={d}>{d}</option>)}
+                      </select>
+                    </div>
+                  )}
                   <button onClick={toggleFullscreen} className="p-2 hover:bg-white/20 rounded-lg transition-colors text-white">
                     {isFullscreen ? <Minimize className="w-5 h-5" /> : <Maximize className="w-5 h-5" />}
                   </button>

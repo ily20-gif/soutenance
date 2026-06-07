@@ -139,7 +139,11 @@
     "generateReport": "Générer un Rapport",
     "scheduleInspection": "Planifier une Inspection",
     "compass": "N",
-    "scale": "Échelle: 1:1000"
+    "scale": "Échelle: 1:1000",
+    "temperature": "Température",
+    "humidity": "Humidité",
+    "cropType": "Type de Culture",
+    "viewInMonitoring": "Voir dans Monitoring"
   },
   "upload": {
     "title": "Télécharger & Analyser",

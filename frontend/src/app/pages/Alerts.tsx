@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import { AlertTriangle, Bug, Cloud, Bell, CheckCircle, Settings as SettingsIcon, RefreshCw } from "lucide-react";
+import { AlertTriangle, Bug, Cloud, Bell, CheckCircle, Settings as SettingsIcon, RefreshCw, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { type AlertItem, getAlerts, subscribe, resolveAlert as storeResolve } from "../../shared/alertStore";
 
@@ -8,6 +8,7 @@ export function Alerts() {
   const [alerts, setAlerts] = useState<AlertItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [resolving, setResolving] = useState<string | null>(null);
+  const [detailAlert, setDetailAlert] = useState<AlertItem | null>(null);
   const backendCache = useRef<AlertItem[]>([]);
 
   const SIM_ALERTS: AlertItem[] = [
@@ -197,7 +198,7 @@ export function Alerts() {
                           >
                             {resolving === alert.id ? "..." : t("alerts.markAsResolved")}
                           </button>
-                          <button className="px-4 py-2 bg-primary text-primary-foreground hover:bg-primary/90 rounded-lg text-sm transition-colors font-medium">
+                          <button onClick={() => setDetailAlert(alert)} className="px-4 py-2 bg-primary text-primary-foreground hover:bg-primary/90 rounded-lg text-sm transition-colors font-medium">
                             {t("alerts.viewDetails")}
                           </button>
                         </div>
@@ -303,6 +304,44 @@ export function Alerts() {
           </div>
         </div>
       </div>
+
+      {detailAlert && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm" onClick={() => setDetailAlert(null)}>
+          <div className="bg-card p-6 rounded-xl border border-border shadow-lg max-w-lg w-full mx-4" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-start justify-between mb-4">
+              <div className="flex items-center gap-3">
+                {detailAlert.type === "disease" ? <AlertTriangle className="w-6 h-6 text-destructive" /> :
+                 detailAlert.type === "pest" ? <Bug className="w-6 h-6 text-warning" /> :
+                 <Cloud className="w-6 h-6 text-primary" />}
+                <h3 className="text-lg font-semibold text-foreground">{detailAlert.title}</h3>
+              </div>
+              <button onClick={() => setDetailAlert(null)} className="p-1 hover:bg-muted rounded-lg transition-colors">
+                <X className="w-5 h-5 text-muted-foreground" />
+              </button>
+            </div>
+            <p className="text-muted-foreground mb-4 leading-relaxed">{detailAlert.description}</p>
+            <div className="flex flex-wrap gap-2 mb-4">
+              <span className="px-3 py-1 rounded-full text-xs font-medium bg-muted text-muted-foreground capitalize">
+                {detailAlert.type === "disease" ? "Maladie" : detailAlert.type === "pest" ? "Parasite" : "Météo"}
+              </span>
+              <span className={`px-3 py-1 rounded-full text-xs font-medium capitalize ${
+                detailAlert.severity === "critical" ? "bg-destructive/10 text-destructive" :
+                detailAlert.severity === "high" ? "bg-warning/10 text-warning" : "bg-primary/10 text-primary"
+              }`}>
+                {detailAlert.severity}
+              </span>
+              <span className={`px-3 py-1 rounded-full text-xs font-medium ${detailAlert.resolved ? "bg-success/10 text-success" : "bg-muted text-muted-foreground"}`}>
+                {detailAlert.resolved ? "Résolu" : "Non résolu"}
+              </span>
+            </div>
+            <p className="text-sm text-muted-foreground">
+              Créé le {new Date(detailAlert.createdAt).toLocaleDateString("fr-FR", {
+                day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit"
+              })}
+            </p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
