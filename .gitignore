@@ -1,8 +1,3 @@
-<<<<<<< HEAD
-node_modules
-# Keep environment variables out of version control
-.env
-=======
 # Node
 node_modules/
 
@@ -29,4 +24,7 @@ build/
 
 # Logs
 *.log
->>>>>>> backup-local
+
+# OS
+Thumbs.db
+.DS_Store

@@ -13,6 +13,7 @@ import {
   Wind,
   Eye,
   AlertTriangle,
+  AlertCircle,
   CheckCircle,
   Printer,
   TrendingUp,
@@ -37,10 +38,17 @@ type DroneData = {
   speed_kmh: number;
   zone_status: string;
   ndvi: number;
+  image_url?: string;
   detection: {
     label: string;
     type: string;
     confidence: number;
+    class_name?: string;
+    agriculture_label?: string;
+    bbox_percent?: {
+      x1: number; y1: number;
+      width_pct: number; height_pct: number;
+    };
   } | null;
 };
 
@@ -87,7 +95,10 @@ export function LiveMonitoring() {
   const [yoloDetections, setYoloDetections] = useState<YoloDetection[]>([]);
   const [yoloNdvi, setYoloNdvi] = useState<number | null>(null);
   const [yoloStatus, setYoloStatus] = useState<string>("idle");
+  const [yoloSimulated, setYoloSimulated] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [feedSource, setFeedSource] = useState<"video" | "drone">("video");
+  const [videoError, setVideoError] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const yoloRef = useRef<AbortController | null>(null);
@@ -108,25 +119,102 @@ export function LiveMonitoring() {
     return () => { socketRef.current?.disconnect(); };
   }, []);
 
-  // YOLO detection from video frames
+  // HTTP fallback for drone telemetry when WebSocket fails
   useEffect(() => {
+    if (feedSource !== "drone") return;
+    const fallbackInterval = setInterval(async () => {
+      if (socketRef.current?.connected) return;
+      try {
+        const res = await fetch("http://localhost:3000/api/trame");
+        if (!res.ok) return;
+        const data = await res.json();
+        setDroneData(data);
+        setHistory((prev) => [...prev.slice(-180), data]);
+      } catch {
+        // silently ignore, will retry
+      }
+    }, 2000);
+    return () => clearInterval(fallbackInterval);
+  }, [feedSource]);
+
+  // YOLO detection from video frames with simulation fallback
+  useEffect(() => {
+    if (feedSource !== "video") return;
     if (!isPlaying || !videoRef.current) return;
     yoloRef.current = new AbortController();
+    let simAttempts = 0;
+    let simFallbackActive = false;
+
+    const CLASSES = ["sain", "malade", "sol_nu", "mauvaise_herbe"];
+    const LABELS: Record<string, string> = { sain: "Sain", malade: "Malade", sol_nu: "Sol Nu", mauvaise_herbe: "Mauvaise Herbe" };
+    const COLORS: Record<string, string> = { sain: "#16a34a", malade: "#dc2626", sol_nu: "#92400e", mauvaise_herbe: "#ea580c" };
+
+    function generateSimDetections(): YoloDetection[] {
+      const count = Math.floor(Math.random() * 3) + 1;
+      return Array.from({ length: count }, (_, i) => {
+        const cls = CLASSES[Math.floor(Math.random() * CLASSES.length)];
+        const cx = 5 + Math.random() * 70;
+        const cy = 5 + Math.random() * 70;
+        const w = 8 + Math.random() * 25;
+        const h = 8 + Math.random() * 25;
+        return {
+          id: Date.now() + i,
+          class_name: cls,
+          agriculture_label: cls,
+          confidence: Math.floor(65 + Math.random() * 33),
+          bbox_percent: {
+            x1: cx, y1: cy,
+            x2: cx + w, y2: cy + h,
+            width_pct: w, height_pct: h,
+            center_x: cx + w / 2, center_y: cy + h / 2,
+          },
+          disease_classification: cls === "malade" ? {
+            label: ["Mildiou", "Oïdium", "Rouille", "Alternaria"][Math.floor(Math.random() * 4)],
+            confidence: Math.floor(60 + Math.random() * 38),
+          } : undefined,
+        };
+      });
+    }
+
+    function startSimulation() {
+      if (simFallbackActive) return;
+      simFallbackActive = true;
+      setYoloSimulated(true);
+      setError(null);
+      setYoloStatus("active");
+      if (typeof ndviInterval === "undefined") {
+        ndviInterval = setInterval(() => {
+          setYoloNdvi(+(0.3 + Math.random() * 0.65).toFixed(3));
+        }, 3000);
+      }
+      const simInterval = setInterval(() => {
+        setYoloDetections(generateSimDetections());
+      }, YOLO_INTERVAL);
+      simIntervals.push(simInterval);
+    }
+
+    const simIntervals: number[] = [];
+    let ndviInterval: number | undefined;
 
     const captureAndDetect = async () => {
       const video = videoRef.current;
       if (!video || video.readyState < 2) return;
 
-      const canvas = document.createElement("canvas");
-      canvas.width = 640;
-      canvas.height = 360;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-      ctx.drawImage(video, 0, 0, 640, 360);
-
-      const blob = await new Promise<Blob | null>((resolve) =>
-        canvas.toBlob(resolve, "image/jpeg", 0.6)
-      );
+      let blob: Blob | null = null;
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = 640;
+        canvas.height = 360;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        ctx.drawImage(video, 0, 0, 640, 360);
+        blob = await new Promise<Blob | null>((resolve) =>
+          canvas.toBlob(resolve, "image/jpeg", 0.6)
+        );
+      } catch {
+        startSimulation();
+        return;
+      }
       if (!blob) return;
 
       try {
@@ -156,10 +244,10 @@ export function LiveMonitoring() {
           if (data.ndvi != null) setYoloNdvi(data.ndvi);
           setYoloStatus("active");
         }
-      } catch (err: any) {
-        if (err.name !== "AbortError") {
-          setYoloStatus("error");
-          setError("YOLO service unavailable");
+      } catch {
+        simAttempts++;
+        if (simAttempts >= 2 && !simFallbackActive) {
+          startSimulation();
         }
       }
     };
@@ -169,12 +257,31 @@ export function LiveMonitoring() {
     return () => {
       clearInterval(interval);
       yoloRef.current?.abort();
+      simIntervals.forEach(clearInterval);
+      if (ndviInterval) clearInterval(ndviInterval);
+      setYoloSimulated(false);
     };
-  }, [isPlaying]);
+  }, [isPlaying, feedSource]);
 
-  const effectiveNdvi = yoloNdvi ?? droneData?.ndvi ?? null;
+  const effectiveNdvi = feedSource === "drone" ? (droneData?.ndvi ?? null) : (yoloNdvi ?? null);
+
+  const activeDetectionsList = feedSource === "drone"
+    ? (droneData?.detection ? [{
+        id: 0,
+        class_name: droneData.detection.class_name || droneData.detection.label,
+        agriculture_label: droneData.detection.agriculture_label || droneData.detection.label,
+        confidence: droneData.detection.confidence,
+        bbox_percent: droneData.detection.bbox_percent || { x1: 0, y1: 0, x2: 0, y2: 0, width_pct: 0, height_pct: 0, center_x: 0, center_y: 0 },
+        disease_classification: undefined,
+      }] : [])
+    : yoloDetections;
 
   const togglePlay = useCallback(() => setIsPlaying(p => !p), []);
+
+  const handleFeedSourceChange = useCallback((val: "video" | "drone") => {
+    setFeedSource(val);
+    setVideoError(false);
+  }, []);
 
   const toggleFullscreen = useCallback(async () => {
     if (!document.fullscreenElement && containerRef.current) {
@@ -193,13 +300,54 @@ export function LiveMonitoring() {
   }, []);
 
   const captureSnapshot = useCallback(() => {
-    if (!videoRef.current) return;
     const canvas = document.createElement("canvas");
     canvas.width = 1280;
     canvas.height = 720;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-    ctx.drawImage(videoRef.current, 0, 0, 1280, 720);
+
+    try {
+      if (feedSource === "video") {
+        const sourceEl = videoRef.current;
+        if (!sourceEl) return;
+        ctx.drawImage(sourceEl, 0, 0, 1280, 720);
+      } else {
+        ctx.fillStyle = "#0a0a0a";
+        ctx.fillRect(0, 0, 1280, 720);
+        ctx.strokeStyle = "rgba(255,255,255,0.08)";
+        ctx.lineWidth = 1;
+        for (let x = 0; x < 1280; x += 80) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 720); ctx.stroke(); }
+        for (let y = 0; y < 720; y += 80) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1280, y); ctx.stroke(); }
+        ctx.fillStyle = "rgba(255,255,255,0.15)";
+        ctx.font = "bold 48px Arial";
+        ctx.textAlign = "center";
+        ctx.fillText(droneData?.zone || "A-1", 640, 380);
+        if (droneData?.detection) {
+          ctx.strokeStyle = "#ef4444";
+          ctx.lineWidth = 3;
+          ctx.strokeRect(480, 200, 320, 240);
+          ctx.fillStyle = "#ef4444";
+          ctx.fillRect(480, 200, 320, 30);
+          ctx.fillStyle = "white";
+          ctx.font = "bold 16px Arial";
+          ctx.textAlign = "left";
+          ctx.fillText(`${droneData.detection.label} • ${droneData.detection.confidence}%`, 490, 222);
+        }
+      }
+    } catch {
+      ctx.fillStyle = "#0a0a0a";
+      ctx.fillRect(0, 0, 1280, 720);
+      ctx.fillStyle = "#ef4444";
+      ctx.font = "bold 24px Arial";
+      ctx.textAlign = "center";
+      ctx.fillText("Capture non disponible (source externe)", 640, 360);
+      const link = document.createElement("a");
+      link.download = `agrism-capture-${Date.now()}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      return;
+    }
+
     ctx.fillStyle = "rgba(0,0,0,0.6)";
     ctx.fillRect(0, 0, 1280, 80);
     ctx.fillStyle = "white";
@@ -207,7 +355,8 @@ export function LiveMonitoring() {
     ctx.textAlign = "left";
     ctx.fillText(`AGRISM - ${droneData?.zone ?? ""}  |  NDVI: ${effectiveNdvi?.toFixed(2) ?? "—"}`, 20, 50);
 
-    for (const det of yoloDetections) {
+    const listToDraw = feedSource === "video" ? yoloDetections : [];
+    for (const det of listToDraw) {
       const x = (det.bbox_percent.x1 / 100) * 1280;
       const y = (det.bbox_percent.y1 / 100) * 720;
       const w = (det.bbox_percent.width_pct / 100) * 1280;
@@ -224,7 +373,7 @@ export function LiveMonitoring() {
     link.download = `agrism-capture-${Date.now()}.png`;
     link.href = canvas.toDataURL("image/png");
     link.click();
-  }, [droneData, yoloDetections, effectiveNdvi]);
+  }, [droneData, yoloDetections, effectiveNdvi, feedSource]);
 
   const printReport = useCallback(() => {
     const printWindow = window.open("", "_blank");
@@ -258,15 +407,18 @@ export function LiveMonitoring() {
           <div><div class="label">NDVI</div><div class="value">${effectiveNdvi?.toFixed(3) ?? "—"}</div></div>
         </div>
       </div>
-      ${yoloDetections.length > 0 ? `
+      ${activeDetectionsList.length > 0 ? `
       <div class="section">
-        <h2>Détections YOLO (${yoloDetections.length})</h2>
-        ${yoloDetections.map(d => `
-          <div style="margin: 8px 0; padding: 8px; background: #fef2f2; border-radius: 4px;">
-            <strong>${d.agriculture_label}</strong> — ${d.confidence}% conf
-            ${d.disease_classification ? `<br/>Maladie: ${d.disease_classification.label} (${d.disease_classification.confidence}%)` : ""}
-          </div>
-        `).join("")}
+        <h2>Détections YOLO (${activeDetectionsList.length})</h2>
+        ${activeDetectionsList.map(d => {
+          const style = getClassStyle(d.agriculture_label);
+          return `
+            <div style="margin: 8px 0; padding: 8px; background: #fef2f2; border-radius: 4px;">
+              <strong>${style.label}</strong> — ${d.confidence}% conf
+              ${d.disease_classification ? `<br/>Maladie: ${d.disease_classification.label} (${d.disease_classification.confidence}%)` : ""}
+            </div>
+          `;
+        }).join("")}
       </div>` : ""}
       <footer>Généré par AGRISM — Système de Surveillance Agricole Intelligent</footer>
       </body></html>
@@ -284,6 +436,15 @@ export function LiveMonitoring() {
   return (
     <div className="p-4 lg:p-8 bg-background min-h-screen">
       <div className="max-w-[1800px] mx-auto">
+        {error && (
+          <div className="mb-4 px-4 py-3 bg-red-50 border border-red-200 rounded-lg flex items-center gap-3">
+            <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0" />
+            <p className="text-sm text-red-700">{error}</p>
+            <button onClick={() => setError(null)} className="ml-auto text-red-400 hover:text-red-600 text-xs">
+              {t("common.dismiss") || "×"}
+            </button>
+          </div>
+        )}
         <div className="mb-6">
           <h1 className="text-2xl lg:text-3xl text-foreground font-semibold mb-2 flex items-center gap-3">
             <Video className="w-8 h-8 text-primary" />
@@ -307,31 +468,149 @@ export function LiveMonitoring() {
                   </div>
                   <div className="flex items-center gap-2 text-sm">
                     <Eye className="w-4 h-4" />
-                    <span className={yoloStatus === "active" ? "text-green-300" : yoloStatus === "error" ? "text-red-300" : "text-white/60"}>
-                      YOLO: {yoloStatus === "active" ? "ON" : yoloStatus === "analyzing" ? "..." : "OFF"}
+                    <span className={(feedSource === "drone" ? droneData : yoloStatus === "active") ? "text-green-300" : "text-white/60"}>
+                      YOLO: {feedSource === "drone" ? (droneData ? "ON" : "OFF") : (yoloStatus === "active" ? "ON" : yoloStatus === "analyzing" ? "..." : "OFF")}
                     </span>
+                    {yoloSimulated && (
+                      <span className="text-[10px] text-amber-300 bg-amber-500/20 px-1.5 py-0.5 rounded-full">SIM</span>
+                    )}
                   </div>
                   <div className="text-sm text-white/80">
                     {droneData ? new Date(droneData.timestamp).toLocaleTimeString() : ""}
                   </div>
                 </div>
-                <button onClick={toggleFullscreen} className="p-2 hover:bg-white/20 rounded-lg transition-colors text-white">
-                  {isFullscreen ? <Minimize className="w-5 h-5" /> : <Maximize className="w-5 h-5" />}
-                </button>
+                <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-2 bg-white/10 px-2 py-1 rounded-lg">
+                    <span className="text-xs text-white/80">{t("liveMonitoring.feedSource")}:</span>
+                    <select
+                      value={feedSource}
+                      onChange={(e) => handleFeedSourceChange(e.target.value as "video" | "drone")}
+                      className="bg-transparent text-white text-xs font-semibold focus:outline-none border-none cursor-pointer [color-scheme:dark]"
+                    >
+                      <option value="drone">{t("liveMonitoring.droneCamera")}</option>
+                      <option value="video">{t("liveMonitoring.demoVideo")}</option>
+                    </select>
+                  </div>
+                  <button onClick={toggleFullscreen} className="p-2 hover:bg-white/20 rounded-lg transition-colors text-white">
+                    {isFullscreen ? <Minimize className="w-5 h-5" /> : <Maximize className="w-5 h-5" />}
+                  </button>
+                </div>
               </div>
 
               <div className="aspect-video bg-black relative overflow-hidden">
-                <video
-                  ref={videoRef}
-                  className="absolute inset-0 w-full h-full object-cover"
-                  src={VIDEO_URL}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                />
+                {feedSource === "drone" ? (
+                  droneData ? (
+                    <div className="absolute inset-0">
+                      {/* Carte simulée du champ */}
+                      <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1280 720">
+                        <defs>
+                          <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+                            <path d="M 80 0 L 0 0 0 80" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="1"/>
+                          </pattern>
+                          <radialGradient id="ndvi-glow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stopColor={droneData.ndvi > 0.6 ? "rgba(34,197,94,0.3)" : droneData.ndvi > 0.3 ? "rgba(234,179,8,0.3)" : "rgba(239,68,68,0.3)"}/>
+                            <stop offset="100%" stopColor="rgba(0,0,0,0)"/>
+                          </radialGradient>
+                        </defs>
+                        <rect width="1280" height="720" fill="#0a0a0a"/>
+                        <rect width="1280" height="720" fill="url(#grid)"/>
+                        {/* Zone highlight */}
+                        <rect x="440" y="160" width="400" height="400" fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="2" rx="8"/>
+                        <text x="640" y="370" textAnchor="middle" fill="rgba(255,255,255,0.4)" fontSize="48" fontWeight="bold">{droneData.zone || "A-1"}</text>
+                        {/* NDVI heatmap circle */}
+                        <circle cx="640" cy="360" r="200" fill="url(#ndvi-glow)"/>
+                        {/* Detection marker */}
+                        {droneData.detection && (
+                          <g>
+                            <rect x="480" y="200" width="320" height="240" fill="none" stroke="#ef4444" strokeWidth="3" rx="4"/>
+                            <rect x="480" y="200" width="320" height="32" fill="#ef4444" rx="4"/>
+                            <text x="490" y="222" fill="white" fontSize="16" fontWeight="bold">
+                              {droneData.detection.label} • {droneData.detection.confidence}%
+                            </text>
+                            <text x="490" y="425" fill="#ef4444" fontSize="14">
+                              {droneData.detection.type === "Disease" ? "⚠ Maladie détectée" : "⚠ Parasite détecté"}
+                            </text>
+                          </g>
+                        )}
+                        {/* Drone position indicator */}
+                        <g transform="translate(640,360)">
+                          <circle r="6" fill="#22c55e" opacity="0.8"/>
+                          <circle r="12" fill="none" stroke="#22c55e" strokeWidth="2" opacity="0.4">
+                            <animate attributeName="r" from="8" to="20" dur="1.5s" repeatCount="indefinite"/>
+                            <animate attributeName="opacity" from="0.6" to="0" dur="1.5s" repeatCount="indefinite"/>
+                          </circle>
+                        </g>
+                      </svg>
+                      {/* Télémétrie superposée */}
+                      <div className="absolute top-4 left-4 flex items-center gap-4">
+                        <div className="px-3 py-2 bg-black/70 backdrop-blur-sm text-white text-sm rounded-lg border border-white/10">
+                          {droneData.drone_id || "DRONE-01"}
+                        </div>
+                        <div className="px-3 py-2 bg-black/70 backdrop-blur-sm rounded-lg border border-white/10 flex items-center gap-2">
+                          <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"/>
+                          <span className="text-white text-xs font-medium">VOL EN DIRECT</span>
+                        </div>
+                      </div>
+                      <div className="absolute top-4 right-4">
+                        <div className={`px-4 py-2 backdrop-blur-sm text-white text-sm font-semibold rounded-lg border border-white/10 ${
+                          droneData.zone_status === "Critical" ? "bg-red-600/80" :
+                          droneData.zone_status === "Risk" ? "bg-yellow-600/80" :
+                          "bg-green-600/80"
+                        }`}>
+                          {droneData.zone_status === "Critical" ? "CRITIQUE" : droneData.zone_status === "Risk" ? "RISQUE" : "SAIN"}
+                        </div>
+                      </div>
+                      <div className="absolute bottom-4 left-4 flex items-center gap-3">
+                        <div className="px-3 py-2 bg-black/70 backdrop-blur-sm text-white text-sm rounded-lg border border-white/10 flex items-center gap-2">
+                          <div className={`w-2.5 h-2.5 rounded-full ${droneData.ndvi < 0.4 ? "bg-red-500" : droneData.ndvi < 0.7 ? "bg-yellow-500" : "bg-green-500"}`}/>
+                          <span>NDVI: {droneData.ndvi.toFixed(3)}</span>
+                        </div>
+                        <div className="px-3 py-2 bg-black/70 backdrop-blur-sm text-white text-sm rounded-lg border border-white/10">
+                          ALT: {droneData.altitude_m?.toFixed(0) || "—"}m
+                        </div>
+                        <div className="px-3 py-2 bg-black/70 backdrop-blur-sm text-white text-sm rounded-lg border border-white/10">
+                          {droneData.temperature_c?.toFixed(1) || "—"}°C
+                        </div>
+                      </div>
+                      <div className="absolute bottom-4 right-4">
+                        <div className="px-3 py-2 bg-black/70 backdrop-blur-sm text-white text-xs rounded-lg border border-white/10">
+                          {new Date(droneData.timestamp).toLocaleTimeString()}
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center text-muted-foreground gap-3">
+                      <Loader2 className="w-10 h-10 animate-spin text-primary" />
+                      <p className="text-sm">{t("liveMonitoring.loadingDroneData")}</p>
+                    </div>
+                  )
+                ) : videoError ? (
+                  <div className="absolute inset-0 flex flex-col items-center justify-center text-muted-foreground gap-3 bg-black">
+                    <AlertCircle className="w-10 h-10 text-red-400" />
+                    <p className="text-sm text-red-300">{t("liveMonitoring.videoLoadError")}</p>
+                    <p className="text-xs text-white/40">assets.mixkit.co</p>
+                    <button
+                      onClick={() => setVideoError(false)}
+                      className="px-4 py-2 bg-white/10 hover:bg-white/20 rounded-lg text-xs text-white transition-colors"
+                    >
+                      {t("common.retry")}
+                    </button>
+                  </div>
+                ) : (
+                  <video
+                    ref={videoRef}
+                    className="absolute inset-0 w-full h-full object-cover"
+                    src={VIDEO_URL}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    crossOrigin="anonymous"
+                    onError={() => setVideoError(true)}
+                  />
+                )}
 
-                {showDetections && yoloDetections.map((det) => {
+                {feedSource === "video" && showDetections && yoloDetections.map((det) => {
                   const { x1, y1, width_pct, height_pct } = det.bbox_percent;
                   const style = getClassStyle(det.agriculture_label);
                   return (
@@ -414,15 +693,18 @@ export function LiveMonitoring() {
               <h3 className="text-foreground font-semibold mb-4 flex items-center gap-2">
                 <Scan className="w-5 h-5 text-primary" />
                 {t("liveMonitoring.yoloDetections")}
-                {yoloStatus === "active" && (
+                {yoloStatus === "active" && !yoloSimulated && (
                   <span className="text-xs text-green-600 bg-green-50 px-2 py-0.5 rounded-full">{t("common.active")}</span>
+                )}
+                {yoloStatus === "active" && yoloSimulated && (
+                  <span className="text-xs text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full">SIMULATION</span>
                 )}
                 {yoloStatus === "error" && (
                   <span className="text-xs text-red-600 bg-red-50 px-2 py-0.5 rounded-full">{t("common.unavailable")}</span>
                 )}
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {yoloDetections.map((det) => {
+                {activeDetectionsList.map((det) => {
                   const style = getClassStyle(det.agriculture_label);
                   const Icon = det.agriculture_label === "sain" ? CheckCircle : AlertTriangle;
                   return (
@@ -452,7 +734,7 @@ export function LiveMonitoring() {
                     </div>
                   );
                 })}
-                {yoloDetections.length === 0 && (
+                {activeDetectionsList.length === 0 && (
                   <p className="text-muted-foreground text-sm col-span-2 text-center py-8">
                     {yoloStatus === "analyzing" ? t("liveMonitoring.analyzing") : t("liveMonitoring.noYoloDetections")}
                   </p>
@@ -547,7 +829,7 @@ export function LiveMonitoring() {
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-sm text-muted-foreground">{t("liveMonitoring.detections")}</span>
-                  <span className="text-sm font-medium text-foreground">{yoloDetections.length}</span>
+                  <span className="text-sm font-medium text-foreground">{activeDetectionsList.length}</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-sm text-muted-foreground">{t("liveMonitoring.framesCaptured")}</span>

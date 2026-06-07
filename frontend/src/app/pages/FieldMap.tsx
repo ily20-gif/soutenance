@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Map, MapPin, Navigation, Layers, AlertTriangle, CheckCircle, XCircle, Info } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router";
 
 type ZoneData = {
   id: string;
@@ -54,6 +55,7 @@ function estimateDronePosition(zoneName: string, zones: GridZone[]) {
 
 export function FieldMap() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const [selectedZone, setSelectedZone] = useState<string | null>(null);
   const [dronePos, setDronePos] = useState({ x: 45, y: 28 });
   const [droneTrame, setDroneTrame] = useState<DroneTrame | null>(null);
@@ -307,7 +309,7 @@ export function FieldMap() {
                 <button onClick={() => window.print()} className="w-full py-2 px-4 bg-muted hover:bg-muted/80 rounded-lg text-sm transition-colors text-left">
                   {t("fieldMap.generateReport")}
                 </button>
-                <button className="w-full py-2 px-4 bg-muted hover:bg-muted/80 rounded-lg text-sm transition-colors text-left">
+                <button onClick={() => navigate("/inspections")} className="w-full py-2 px-4 bg-muted hover:bg-muted/80 rounded-lg text-sm transition-colors text-left">
                   {t("fieldMap.scheduleInspection")}
                 </button>
               </div>

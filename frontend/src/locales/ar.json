@@ -49,7 +49,9 @@
     "networkError": "تعذر الاتصال بالخادم",
     "noResults": "لم يتم العثور على نتائج",
     "noResultsHint": "حاول تعديل معايير البحث أو التصفية",
-    "unavailable": "غير متاح"
+    "unavailable": "غير متاح",
+    "retry": "إعادة المحاولة",
+    "dismiss": "تجاهل"
   },
   "dashboard": {
     "title": "نظرة عامة على لوحة القيادة",
@@ -80,6 +82,9 @@
   "liveMonitoring": {
     "title": "المراقبة المباشرة",
     "subtitle": "مراقبة جوية في الوقت الفعلي مع اكتشاف الأمراض بالذكاء الاصطناعي",
+    "feedSource": "مصدر البث",
+    "demoVideo": "فيديو تجريبي",
+    "droneCamera": "كاميرا الطائرة (محاكاة)",
     "captureFrame": "التقاط إطار",
     "record": "تسجيل",
     "showDetections": "إظهار الاكتشافات",
@@ -112,7 +117,8 @@
     "noYoloDetections": "لا توجد اكتشافات YOLO حالياً",
     "estimatedViaYolo": "مقدر عبر YOLO",
     "connectionLost": "انقطع الاتصال",
-    "droneServiceUnavailable": "خدمة الطائرة غير متوفرة"
+    "droneServiceUnavailable": "خدمة الطائرة غير متوفرة",
+    "videoLoadError": "فشل تحميل فيديو العرض التوضيحي"
   },
   "fieldMap": {
     "title": "خريطة الحقول والمناطق",

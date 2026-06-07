@@ -1,3 +1,4 @@
+require("dotenv/config");
 const { PrismaClient } = require("@prisma/client");
 const { PrismaPg } = require("@prisma/adapter-pg");
 const pg = require("pg");
@@ -49,7 +50,7 @@ async function main() {
 
   const crops = ["Tomato", "Wheat", "Corn", "Potato", "Grape"];
   for (const name of crops) {
-    await prisma.cropType.upsert({ where: { id: name.toLowerCase() }, update: {}, create: { id: name.toLowerCase(), name } });
+    await prisma.cropType.upsert({ where: { name }, update: {}, create: { name } });
   }
 
   await prisma.planting.deleteMany();

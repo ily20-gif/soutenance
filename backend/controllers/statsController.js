@@ -10,6 +10,8 @@ exports.getDashboardStats = async (req, res) => {
       activeMissions,
       analyses,
       zones,
+      scheduledInspections,
+      completedInspections,
     ] = await Promise.all([
       prisma.imageAnalysis.count(),
       prisma.alert.count({ where: { resolved: false } }),
@@ -18,6 +20,8 @@ exports.getDashboardStats = async (req, res) => {
       prisma.droneMission.count({ where: { status: "active" } }),
       prisma.imageAnalysis.findMany({ select: { disease: true, confidence: true } }),
       prisma.zone.findMany({ select: { id: true, name: true } }),
+      prisma.inspection.count({ where: { NOT: { status: "completed" } } }),
+      prisma.inspection.count({ where: { status: "completed" } }),
     ]);
 
     const diseaseCountMap = {};
@@ -70,8 +74,8 @@ exports.getDashboardStats = async (req, res) => {
       totalZones,
       activeMissions,
       totalPredictions,
-      scheduledInspections: 0,
-      completedInspections: 0,
+      scheduledInspections,
+      completedInspections,
       pestRiskLevel,
       overallHealthScore,
       latestTelemetry,

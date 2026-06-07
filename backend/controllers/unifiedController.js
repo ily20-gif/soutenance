@@ -110,7 +110,7 @@ exports.predictRisk = async (req, res) => {
     let flaskResult;
     try {
       const response = await axios.post(
-        "http://localhost:5000/predict-risk",
+        "http://localhost:5001/predict-risk",
         { temperature, humidity, rainfall, soil_type: soilType, crop_type: cropType },
         { timeout: 10000 },
       );

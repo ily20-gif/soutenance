@@ -41,6 +41,7 @@ model Field {
   analyses    ImageAnalysis[]
   predictions RiskPrediction[]
   alerts      Alert[]
+  inspections Inspection[]
 }
 
 model Zone {
@@ -60,7 +61,7 @@ model CropType {
 }
 
 model Planting {
-  id         DateTime @id @default(now())
+  id         String   @id @default(uuid())
   fieldId    String
   field      Field    @relation(fields: [fieldId], references: [id], onDelete: Cascade)
   cropTypeId String
@@ -126,6 +127,7 @@ model ImageAnalysis {
   confidence Float
   severity   String
   userId     String?
+  treatments Json?
   createdAt  DateTime  @default(now())
 
   detection Detection?
@@ -168,4 +170,16 @@ model AlertPreference {
   emailEnabled Boolean @default(true)
   pushEnabled  Boolean @default(true)
   criticalOnly Boolean @default(false)
+}
+
+model Inspection {
+  id          String    @id @default(uuid())
+  fieldId     String
+  field       Field     @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+  title       String
+  date        DateTime
+  notes       String?
+  status      String    @default("scheduled")
+  createdAt   DateTime  @default(now())
+  completedAt DateTime?
 }

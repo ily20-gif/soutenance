@@ -49,7 +49,9 @@
     "networkError": "Impossible de contacter le serveur",
     "noResults": "Aucun résultat trouvé",
     "noResultsHint": "Essayez d'ajuster vos critères de recherche ou de filtre",
-    "unavailable": "Indisponible"
+    "unavailable": "Indisponible",
+    "retry": "Réessayer",
+    "dismiss": "Ignorer"
   },
   "dashboard": {
     "title": "Aperçu du Tableau de Bord",
@@ -80,6 +82,9 @@
   "liveMonitoring": {
     "title": "Surveillance en Direct",
     "subtitle": "Surveillance aérienne en temps réel avec détection IA des maladies",
+    "feedSource": "Source du flux",
+    "demoVideo": "Vidéo de démonstration",
+    "droneCamera": "Caméra du Drone (Simulé)",
     "captureFrame": "Capturer une Image",
     "record": "Enregistrer",
     "showDetections": "Afficher les Détections",
@@ -112,7 +117,8 @@
     "noYoloDetections": "Aucune détection YOLO pour le moment",
     "estimatedViaYolo": "estimé via YOLO",
     "connectionLost": "Connexion perdue",
-    "droneServiceUnavailable": "Service drone indisponible"
+    "droneServiceUnavailable": "Service drone indisponible",
+    "videoLoadError": "Échec du chargement de la vidéo de démonstration"
   },
   "fieldMap": {
     "title": "Carte des Champs & Zones",
