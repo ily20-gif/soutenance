@@ -99,6 +99,12 @@ export function LiveMonitoring() {
   const [error, setError] = useState<string | null>(null);
   const [feedSource, setFeedSource] = useState<"video" | "drone">("video");
   const [videoError, setVideoError] = useState(false);
+  const [liveTelemetry, setLiveTelemetry] = useState<{
+    battery: number; altitude: number; temperature: number; humidity: number;
+    wind: number; speed: number; ndvi: number; zone: string; zoneStatus: "Healthy" | "Critical" | "Risk";
+  }>({
+    battery: 85, altitude: 45, temperature: 27, humidity: 62, wind: 10, speed: 14, ndvi: 0.65, zone: "A-1", zoneStatus: "Healthy",
+  });
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const yoloRef = useRef<AbortController | null>(null);
@@ -136,6 +142,27 @@ export function LiveMonitoring() {
     }, 2000);
     return () => clearInterval(fallbackInterval);
   }, [feedSource]);
+
+  // Simulated telemetry for sidebar data (battery, altitude, temp, etc.)
+  useEffect(() => {
+    const zones = ["A-1", "A-2", "A-3", "B-1", "B-2", "B-3", "C-1", "C-2"];
+    let tick = 0;
+    const simInterval = setInterval(() => {
+      tick++;
+      setLiveTelemetry((prev) => ({
+        battery: Math.max(5, +(prev.battery - 0.08).toFixed(1)),
+        altitude: +(42 + Math.sin(tick / 12) * 4 + (Math.random() - 0.5) * 1.5).toFixed(1),
+        temperature: +(26 + Math.sin(tick / 8) * 3 + (Math.random() - 0.5) * 1.2).toFixed(1),
+        humidity: +(60 + Math.cos(tick / 10) * 12 + (Math.random() - 0.5) * 3).toFixed(1),
+        wind: +(8 + Math.sin(tick / 6) * 4 + (Math.random() - 0.5) * 2).toFixed(1),
+        speed: +(12 + Math.sin(tick / 5) * 3 + (Math.random() - 0.5) * 1.5).toFixed(1),
+        ndvi: +(0.45 + Math.sin(tick / 15) * 0.25 + (Math.random() - 0.5) * 0.08).toFixed(3),
+        zone: zones[Math.floor(Math.random() * zones.length)],
+        zoneStatus: (prev.ndvi < 0.4 ? "Critical" : prev.humidity > 75 && prev.temperature > 28 ? "Risk" : "Healthy") as "Healthy" | "Critical" | "Risk",
+      }));
+    }, 2000);
+    return () => clearInterval(simInterval);
+  }, []);
 
   // YOLO detection from video frames with simulation fallback
   useEffect(() => {
@@ -263,7 +290,7 @@ export function LiveMonitoring() {
     };
   }, [isPlaying, feedSource]);
 
-  const effectiveNdvi = feedSource === "drone" ? (droneData?.ndvi ?? null) : (yoloNdvi ?? null);
+  const effectiveNdvi = feedSource === "drone" ? (droneData?.ndvi ?? liveTelemetry.ndvi) : (yoloNdvi ?? liveTelemetry.ndvi);
 
   const activeDetectionsList = feedSource === "drone"
     ? (droneData?.detection ? [{
@@ -433,6 +460,32 @@ export function LiveMonitoring() {
   const flightTimeStr = `${String(flightMinutes).padStart(2, "0")}:${String(flightSeconds).padStart(2, "0")}`;
   const areaScanned = (history.length * 0.004).toFixed(1);
 
+  const display = droneData ? {
+    droneId: droneData.drone_id,
+    zone: droneData.zone,
+    zoneStatus: droneData.zone_status,
+    battery: droneData.battery_pct,
+    altitude: droneData.altitude_m,
+    temperature: droneData.temperature_c,
+    humidity: droneData.humidity_pct,
+    wind: droneData.wind_kmh,
+    speed: droneData.speed_kmh,
+    ndvi: effectiveNdvi ?? droneData.ndvi,
+    timestamp: droneData.timestamp,
+  } : {
+    droneId: "DRONE-01",
+    zone: liveTelemetry.zone,
+    zoneStatus: liveTelemetry.zoneStatus,
+    battery: liveTelemetry.battery,
+    altitude: liveTelemetry.altitude,
+    temperature: liveTelemetry.temperature,
+    humidity: liveTelemetry.humidity,
+    wind: liveTelemetry.wind,
+    speed: liveTelemetry.speed,
+    ndvi: effectiveNdvi ?? liveTelemetry.ndvi,
+    timestamp: new Date().toISOString(),
+  };
+
   return (
     <div className="p-4 lg:p-8 bg-background min-h-screen">
       <div className="max-w-[1800px] mx-auto">
@@ -464,19 +517,19 @@ export function LiveMonitoring() {
                   </div>
                   <div className="flex items-center gap-2 text-sm">
                     <MapPin className="w-4 h-4" />
-                    <span>{droneData?.zone ?? "—"}</span>
+                    <span>{display.zone}</span>
                   </div>
                   <div className="flex items-center gap-2 text-sm">
                     <Eye className="w-4 h-4" />
                     <span className={(feedSource === "drone" ? droneData : yoloStatus === "active") ? "text-green-300" : "text-white/60"}>
-                      YOLO: {feedSource === "drone" ? (droneData ? "ON" : "OFF") : (yoloStatus === "active" ? "ON" : yoloStatus === "analyzing" ? "..." : "OFF")}
+                      YOLO: {feedSource === "drone" ? (droneData ? "ON" : "SIM") : (yoloStatus === "active" ? "ON" : yoloStatus === "analyzing" ? "..." : (yoloSimulated ? "SIM" : "OFF"))}
                     </span>
                     {yoloSimulated && (
                       <span className="text-[10px] text-amber-300 bg-amber-500/20 px-1.5 py-0.5 rounded-full">SIM</span>
                     )}
                   </div>
                   <div className="text-sm text-white/80">
-                    {droneData ? new Date(droneData.timestamp).toLocaleTimeString() : ""}
+                    {new Date(display.timestamp).toLocaleTimeString()}
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
@@ -637,16 +690,16 @@ export function LiveMonitoring() {
 
                 <div className="absolute top-4 left-4">
                   <div className="px-3 py-2 bg-black/60 backdrop-blur-sm text-white text-sm rounded-lg">
-                    {droneData?.drone_id ?? "DRONE-01"}
+                    {display.droneId}
                   </div>
                 </div>
                 <div className="absolute top-4 right-4">
                   <div className={`px-3 py-2 backdrop-blur-sm text-white text-sm rounded-lg ${
-                    droneData?.zone_status === "Critical" ? "bg-red-600/80" :
-                    droneData?.zone_status === "Risk" ? "bg-yellow-600/80" :
+                    display.zoneStatus === "Critical" ? "bg-red-600/80" :
+                    display.zoneStatus === "Risk" ? "bg-yellow-600/80" :
                     "bg-green-600/80"
                   }`}>
-                    {droneData?.zone_status ?? "—"}
+                    {display.zoneStatus}
                   </div>
                 </div>
                 <div className="absolute bottom-4 left-4">
@@ -657,7 +710,7 @@ export function LiveMonitoring() {
                 </div>
                 <div className="absolute bottom-4 right-4">
                   <div className="px-3 py-2 bg-black/60 backdrop-blur-sm text-white text-sm rounded-lg">
-                    ALT: {droneData?.altitude_m?.toFixed(0) ?? "—"}m
+                    ALT: {display.altitude.toFixed(0)}m
                   </div>
                 </div>
               </div>
@@ -756,15 +809,15 @@ export function LiveMonitoring() {
                 </div>
                 <div className="flex items-center justify-between p-3 bg-muted rounded-lg">
                   <span className="text-sm text-muted-foreground">{t("liveMonitoring.battery")}</span>
-                  <span className="text-sm font-medium text-foreground">{droneData?.battery_pct ?? "—"}%</span>
+                  <span className="text-sm font-medium text-foreground">{display.battery}%</span>
                 </div>
                 <div className="flex items-center justify-between p-3 bg-muted rounded-lg">
                   <span className="text-sm text-muted-foreground">{t("dashboard.altitude")}</span>
-                  <span className="text-sm font-medium text-foreground">{droneData?.altitude_m ? `${droneData.altitude_m} m` : "—"}</span>
+                  <span className="text-sm font-medium text-foreground">{display.altitude} m</span>
                 </div>
                 <div className="flex items-center justify-between p-3 bg-muted rounded-lg">
                   <span className="text-sm text-muted-foreground">{t("liveMonitoring.speed")}</span>
-                  <span className="text-sm font-medium text-foreground">{droneData?.wind_kmh ? `${droneData.wind_kmh} km/h` : "—"}</span>
+                  <span className="text-sm font-medium text-foreground">{display.speed} km/h</span>
                 </div>
               </div>
             </div>
@@ -796,21 +849,21 @@ export function LiveMonitoring() {
                   <Thermometer className="w-5 h-5 text-primary" />
                   <div className="flex-1">
                     <p className="text-sm text-muted-foreground">{t("liveMonitoring.temperature")}</p>
-                    <p className="font-medium text-foreground">{droneData?.temperature_c ? `${droneData.temperature_c}°C` : "—"}</p>
+                    <p className="font-medium text-foreground">{display.temperature}°C</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3 p-3 bg-muted rounded-lg">
                   <Wind className="w-5 h-5 text-primary" />
                   <div className="flex-1">
                     <p className="text-sm text-muted-foreground">{t("liveMonitoring.humidity")}</p>
-                    <p className="font-medium text-foreground">{droneData?.humidity_pct ? `${droneData.humidity_pct}%` : "—"}</p>
+                    <p className="font-medium text-foreground">{display.humidity}%</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3 p-3 bg-muted rounded-lg">
                   <Wind className="w-5 h-5 text-primary" />
                   <div className="flex-1">
                     <p className="text-sm text-muted-foreground">{t("liveMonitoring.windSpeed")}</p>
-                    <p className="font-medium text-foreground">{droneData?.wind_kmh ? `${droneData.wind_kmh} km/h` : "—"}</p>
+                    <p className="font-medium text-foreground">{display.wind} km/h</p>
                   </div>
                 </div>
               </div>

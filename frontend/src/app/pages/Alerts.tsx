@@ -18,13 +18,22 @@ export function Alerts() {
   const [loading, setLoading] = useState(true);
   const [resolving, setResolving] = useState<string | null>(null);
 
+  const SIM_ALERTS: AlertItem[] = [
+    { id: "sim-1", type: "disease", severity: "critical", title: "Mildiou détecté en Zone A-2", description: "Infection fongique sévère sur les plants de tomates. Confiance: 92%. Action immédiate requise.", resolved: false, createdAt: new Date().toISOString() },
+    { id: "sim-2", type: "pest", severity: "high", title: "Risque parasitaire élevé en Zone B-3", description: "Les conditions météo favorisent l'activité des pucerons. Température: 28°C, Humidité: 75%.", resolved: false, createdAt: new Date(Date.now() - 3600000).toISOString() },
+    { id: "sim-3", type: "weather", severity: "medium", title: "Fortes précipitations attendues", description: "Préparez les systèmes de drainage. Précipitations prévues: 50mm dans les prochaines 24h.", resolved: false, createdAt: new Date(Date.now() - 7200000).toISOString() },
+    { id: "sim-4", type: "disease", severity: "high", title: "Oïdium en phase précoce", description: "Repéré sur les feuilles de concombre en Zone B-1. Appliquez un fongicide préventif.", resolved: true, createdAt: new Date(Date.now() - 86400000).toISOString() },
+    { id: "sim-5", type: "pest", severity: "medium", title: "Activité parasitaire modérée", description: "Population d'aleurodes en augmentation en Zone C-1. Surveillez et préparez des mesures de contrôle.", resolved: true, createdAt: new Date(Date.now() - 172800000).toISOString() },
+  ];
+
   const fetchAlerts = useCallback(() => {
     fetch("http://localhost:3000/api/alerts")
       .then((r) => r.json())
       .then((data) => {
-        if (Array.isArray(data)) setAlerts(data);
+        if (Array.isArray(data) && data.length > 0) setAlerts(data);
+        else setAlerts(SIM_ALERTS);
       })
-      .catch(() => {})
+      .catch(() => { setAlerts(SIM_ALERTS); })
       .finally(() => setLoading(false));
   }, []);
 

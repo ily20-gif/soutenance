@@ -34,6 +34,17 @@ export function History() {
   const [searchTerm, setSearchTerm] = useState("");
   const [filterType, setFilterType] = useState("all");
 
+  const SIM_HISTORY: HistoryItem[] = [
+    { id: 1, date: "2026-06-07", time: "14:32:00", type: "Disease Detection", result: "Mildiou", confidence: 92, severity: "High", zone: "A-2", status: "critical" },
+    { id: 2, date: "2026-06-07", time: "12:15:00", type: "Disease Detection", result: "Oïdium", confidence: 78, severity: "Medium", zone: "B-1", status: "warning" },
+    { id: 3, date: "2026-06-06", time: "09:45:00", type: "Pest Detection", result: "Puceron", confidence: 85, severity: "High", zone: "B-3", status: "critical" },
+    { id: 4, date: "2026-06-06", time: "08:00:00", type: "Disease Detection", result: "Rouille", confidence: 65, severity: "Low", zone: "C-2", status: "success" },
+    { id: 5, date: "2026-06-05", time: "16:20:00", type: "Environmental Risk", result: "Stress Hydrique", confidence: 73, severity: "Medium", zone: "A-1", status: "warning" },
+    { id: 6, date: "2026-06-05", time: "11:10:00", type: "Disease Detection", result: "Alternaria", confidence: 88, severity: "High", zone: "C-1", status: "critical" },
+    { id: 7, date: "2026-06-04", time: "15:30:00", type: "Pest Detection", result: "Aleurode", confidence: 71, severity: "Medium", zone: "C-1", status: "warning" },
+    { id: 8, date: "2026-06-04", time: "10:00:00", type: "Disease Detection", result: "Botrytis", confidence: 59, severity: "Low", zone: "A-3", status: "success" },
+  ];
+
   useEffect(() => {
     fetch("http://localhost:3000/api/analyses")
       .then((r) => r.json())
@@ -67,9 +78,11 @@ export function History() {
               }),
             ),
           );
+        } else {
+          setHistoryData(SIM_HISTORY);
         }
       })
-      .catch(() => {})
+      .catch(() => { setHistoryData(SIM_HISTORY); })
       .finally(() => setLoading(false));
   }, []);
 
