@@ -1,22 +1,14 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { AlertTriangle, Bug, Cloud, Bell, CheckCircle, Settings as SettingsIcon, RefreshCw } from "lucide-react";
 import { useTranslation } from "react-i18next";
-
-type AlertItem = {
-  id: string;
-  type: string;
-  severity: string;
-  title: string;
-  description: string;
-  resolved: boolean;
-  createdAt: string;
-};
+import { type AlertItem, getAlerts, subscribe, resolveAlert as storeResolve } from "../../shared/alertStore";
 
 export function Alerts() {
   const { t } = useTranslation();
   const [alerts, setAlerts] = useState<AlertItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [resolving, setResolving] = useState<string | null>(null);
+  const backendCache = useRef<AlertItem[]>([]);
 
   const SIM_ALERTS: AlertItem[] = [
     { id: "sim-1", type: "disease", severity: "critical", title: "Mildiou détecté en Zone A-2", description: "Infection fongique sévère sur les plants de tomates. Confiance: 92%. Action immédiate requise.", resolved: false, createdAt: new Date().toISOString() },
@@ -26,29 +18,53 @@ export function Alerts() {
     { id: "sim-5", type: "pest", severity: "medium", title: "Activité parasitaire modérée", description: "Population d'aleurodes en augmentation en Zone C-1. Surveillez et préparez des mesures de contrôle.", resolved: true, createdAt: new Date(Date.now() - 172800000).toISOString() },
   ];
 
+  function mergeAndSet(local: AlertItem[], backend: AlertItem[]) {
+    const combined = [...local, ...backend];
+    const seen = new Set<string>();
+    const deduped: AlertItem[] = [];
+    for (const a of combined) {
+      const key = `${a.title}|${a.description}`;
+      if (!seen.has(key)) { seen.add(key); deduped.push(a); }
+    }
+    deduped.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+    setAlerts(deduped.length > 0 ? deduped : SIM_ALERTS);
+    setLoading(false);
+  }
+
   const fetchAlerts = useCallback(() => {
     fetch("http://localhost:3000/api/alerts")
       .then((r) => r.json())
       .then((data) => {
-        if (Array.isArray(data) && data.length > 0) setAlerts(data);
-        else setAlerts(SIM_ALERTS);
+        const backend = Array.isArray(data) ? data : [];
+        backendCache.current = backend;
+        mergeAndSet(getAlerts(), backend);
       })
-      .catch(() => { setAlerts(SIM_ALERTS); })
-      .finally(() => setLoading(false));
+      .catch(() => {
+        backendCache.current = [];
+        mergeAndSet(getAlerts(), []);
+      });
   }, []);
 
   useEffect(() => {
     fetchAlerts();
+    const unsub = subscribe(() => {
+      mergeAndSet(getAlerts(), backendCache.current);
+    });
     const interval = setInterval(fetchAlerts, 10000);
-    return () => clearInterval(interval);
+    return () => { unsub(); clearInterval(interval); };
   }, [fetchAlerts]);
 
   const handleResolve = async (id: string) => {
     setResolving(id);
-    try {
-      const res = await fetch(`http://localhost:3000/api/alerts/${id}/resolve`, { method: "PATCH" });
-      if (res.ok) fetchAlerts();
-    } catch {}
+    if (id.startsWith("local-") || id.startsWith("sim-")) {
+      if (id.startsWith("local-")) storeResolve(id);
+      setAlerts((prev) => prev.map((a) => a.id === id ? { ...a, resolved: true } : a));
+    } else {
+      try {
+        const res = await fetch(`http://localhost:3000/api/alerts/${id}/resolve`, { method: "PATCH" });
+        if (res.ok) fetchAlerts();
+      } catch {}
+    }
     setResolving(null);
   };
 

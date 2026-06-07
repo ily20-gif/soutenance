@@ -6,41 +6,13 @@ import {
   TrendingUp,
   Eye,
 } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid,
   PieChart, Pie, Cell, Legend,
 } from "recharts";
-
-type Stats = {
-  totalAnalyses: number;
-  activeAlerts: number;
-  resolvedAlerts: number;
-  totalFields: number;
-  totalZones: number;
-  activeMissions: number;
-  totalPredictions: number;
-  scheduledInspections: number;
-  completedInspections: number;
-  pestRiskLevel: number;
-  overallHealthScore: number | null;
-  latestTelemetry: {
-    temperatureC: number;
-    humidityPct: number;
-    ndvi: number;
-  } | null;
-  diseaseCounts: { name: string; count: number }[];
-  fieldHealthData: { name: string; value: number }[];
-};
-
-type RecentDetection = {
-  disease: string;
-  fieldId: string;
-  confidence: number;
-  createdAt: string;
-  severity: string;
-};
+import { subscribe as subDashboard, getStats, getDetections, setBackendStats, type DashboardStats, type RecentDetection } from "../../shared/dashboardStore";
 
 const COLORS: Record<string, string> = {
   Healthy: "#22c55e",
@@ -50,26 +22,42 @@ const COLORS: Record<string, string> = {
 
 export function Dashboard() {
   const { t } = useTranslation();
-  const [stats, setStats] = useState<Stats | null>(null);
+  const [stats, setStats] = useState<DashboardStats | null>(null);
   const [recentDetections, setRecentDetections] = useState<RecentDetection[]>([]);
   const [loading, setLoading] = useState(true);
+  const initialized = useRef(false);
+
+  function refresh() {
+    const s = getStats();
+    const d = getDetections();
+    setStats(s);
+    setRecentDetections(d);
+  }
 
   useEffect(() => {
-    Promise.all([
-      fetch("http://localhost:3000/api/analyses?limit=5").then(r => r.json()).catch(() => []),
-      fetch("http://localhost:3000/api/stats").then(r => r.json()).catch(() => null),
-    ]).then(([analyses, statsData]) => {
-      if (Array.isArray(analyses)) {
-        setRecentDetections(
-          analyses.map((a: RecentDetection) => ({
-            ...a,
-            severity: a.confidence > 80 ? "high" : "medium",
-          }))
-        );
-      }
-      if (statsData) setStats(statsData);
-      setLoading(false);
-    });
+    if (initialized.current) return;
+    initialized.current = true;
+
+    function fetchStats() {
+      return fetch("http://localhost:3000/api/stats").then(r => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      });
+    }
+
+    fetchStats()
+      .then(data => { setBackendStats(data); setStats(data); })
+      .catch(() => { setBackendStats(null); refresh(); })
+      .finally(() => setLoading(false));
+
+    const unsub = subDashboard(refresh);
+    const interval = setInterval(() => {
+      fetchStats()
+        .then(data => { setBackendStats(data); refresh(); })
+        .catch(() => { if (!getStats()) { setBackendStats(null); refresh(); } });
+    }, 15000);
+
+    return () => { unsub(); clearInterval(interval); };
   }, []);
 
   const healthScore = stats?.overallHealthScore;

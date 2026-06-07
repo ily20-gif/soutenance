@@ -23,6 +23,8 @@ import {
 import { useTranslation } from "react-i18next";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 import { io, Socket } from "socket.io-client";
+import { addAlert } from "../../shared/alertStore";
+import { addLocalDetection } from "../../shared/dashboardStore";
 
 const SOCKET_URL = "http://localhost:5102";
 
@@ -109,6 +111,7 @@ export function LiveMonitoring() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const yoloRef = useRef<AbortController | null>(null);
   const socketRef = useRef<Socket | null>(null);
+  const zoneRef = useRef("A-1");
 
   // WebSocket for drone telemetry
   useEffect(() => {
@@ -118,6 +121,21 @@ export function LiveMonitoring() {
     socketRef.current.on("trame_drone", (data: any) => {
       setDroneData(data);
       setHistory((prev) => [...prev.slice(-180), data]);
+      if (data.detection && (data.detection.type === "Disease" || data.detection.type === "Pest")) {
+        addAlert({
+          type: data.detection.type === "Disease" ? "disease" : "pest",
+          severity: data.detection.confidence >= 85 ? "critical" : data.detection.confidence >= 70 ? "high" : "medium",
+          title: `${data.detection.label} détecté en ${data.zone}`,
+          description: `Détection par drone: ${data.detection.label} (${data.detection.type}) avec ${data.detection.confidence}% de confiance.`,
+        });
+        addLocalDetection({
+          disease: data.detection.label,
+          fieldId: data.zone || "field-a",
+          confidence: data.detection.confidence,
+          createdAt: data.timestamp || new Date().toISOString(),
+          severity: data.detection.confidence >= 85 ? "high" : "medium",
+        });
+      }
     });
     socketRef.current.on("disconnect", () => setError(t("liveMonitoring.connectionLost")));
     socketRef.current.on("connect_error", () => setError(t("liveMonitoring.droneServiceUnavailable")));
@@ -163,6 +181,8 @@ export function LiveMonitoring() {
     }, 2000);
     return () => clearInterval(simInterval);
   }, []);
+
+  useEffect(() => { zoneRef.current = liveTelemetry.zone; }, [liveTelemetry.zone]);
 
   // YOLO detection from video frames with simulation fallback
   useEffect(() => {
@@ -215,7 +235,26 @@ export function LiveMonitoring() {
         }, 3000);
       }
       const simInterval = setInterval(() => {
-        setYoloDetections(generateSimDetections());
+        const detections = generateSimDetections();
+        setYoloDetections(detections);
+        detections.forEach((d) => {
+          if (d.class_name === "malade" || d.class_name === "mauvaise_herbe") {
+            const diseaseName = d.disease_classification?.label || d.agriculture_label;
+            addAlert({
+              type: d.class_name === "malade" ? "disease" : "pest",
+              severity: d.confidence >= 85 ? "critical" : d.confidence >= 70 ? "high" : "medium",
+              title: `${diseaseName} détecté en ${zoneRef.current}`,
+              description: `Détection automatique: ${d.agriculture_label} avec ${d.confidence}% de confiance. Zone: ${zoneRef.current}`,
+            });
+            addLocalDetection({
+              disease: diseaseName,
+              fieldId: zoneRef.current,
+              confidence: d.confidence,
+              createdAt: new Date().toISOString(),
+              severity: d.confidence >= 85 ? "high" : d.confidence >= 70 ? "medium" : "low",
+            });
+          }
+        });
       }, YOLO_INTERVAL);
       simIntervals.push(simInterval);
     }
@@ -270,6 +309,24 @@ export function LiveMonitoring() {
           setYoloDetections(mapped);
           if (data.ndvi != null) setYoloNdvi(data.ndvi);
           setYoloStatus("active");
+          mapped.forEach((d: YoloDetection) => {
+            if (d.class_name === "malade" || d.class_name === "mauvaise_herbe") {
+              const diseaseName = d.disease_classification?.label || d.agriculture_label;
+              addAlert({
+                type: d.class_name === "malade" ? "disease" : "pest",
+                severity: d.confidence >= 85 ? "critical" : d.confidence >= 70 ? "high" : "medium",
+                title: `${diseaseName} détecté en ${zoneRef.current}`,
+                description: `Détection YOLO: ${d.agriculture_label} avec ${d.confidence}% de confiance. Zone: ${zoneRef.current}`,
+              });
+              addLocalDetection({
+                disease: diseaseName,
+                fieldId: zoneRef.current,
+                confidence: d.confidence,
+                createdAt: new Date().toISOString(),
+                severity: d.confidence >= 85 ? "high" : d.confidence >= 70 ? "medium" : "low",
+              });
+            }
+          });
         }
       } catch {
         simAttempts++;

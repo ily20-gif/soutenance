@@ -2,6 +2,8 @@ const express = require("express");
 const cors = require("cors");
 const path = require("path");
 const fs = require("fs");
+const http = require("http");
+const { Server } = require("socket.io");
 
 const unifiedRoutes = require("./routes/unifiedRoutes");
 const predictRoutes = require("./routes/predictRoutes");
@@ -15,6 +17,10 @@ const telemetryRoutes = require("./routes/telemetryRoutes");
 const inspectionRoutes = require("./routes/inspectionRoutes");
 
 const app = express();
+const server = http.createServer(app);
+const io = new Server(server, {
+  cors: { origin: ["http://localhost:5173", "http://localhost:3000"] },
+});
 
 app.use(cors({ origin: ["http://localhost:5173", "http://localhost:3000"] }));
 app.use(express.json({ limit: "50mb" }));
@@ -201,8 +207,37 @@ app.get("/api/trame", async (req, res) => {
 
 
 
+// WebSocket alert handling
+io.on("connection", (socket) => {
+  console.log(`[WS] Client connecté: ${socket.id}`);
+
+  socket.on("alert:create", async (data) => {
+    try {
+      const prisma = require("./prisma/client");
+      const alert = await prisma.alert.create({
+        data: {
+          fieldId: data.fieldId || "field-a",
+          type: data.type,
+          severity: data.severity,
+          title: data.title,
+          description: data.description,
+        },
+      });
+      io.emit("alert:new", alert);
+      console.log(`[WS] Alerte créée: ${alert.id}`);
+    } catch (error) {
+      console.error("[WS] Erreur création alerte:", error.message);
+      socket.emit("alert:error", { message: error.message });
+    }
+  });
+
+  socket.on("disconnect", () => {
+    console.log(`[WS] Client déconnecté: ${socket.id}`);
+  });
+});
+
 const PORT = 3000;
 
-app.listen(PORT, () => {
+server.listen(PORT, () => {
   console.log(`Serveur démarré sur le port ${PORT}`);
 });
